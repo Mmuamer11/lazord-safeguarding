@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#e3eff3">
+<meta name="description" content="A safe, respectful place to share something that made you feel uncomfortable, unsafe, or concerned.">
+<title>Safeguarding Support</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cfe3e6'/%3E%3Cpath d='M0 20q8-6 16 0t16 0a16 16 0 0 1-32 0' fill='%232c6e74'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/report.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <button type="button" class="brand" data-go="home">Safeguarding Support</button>
+  <button type="button" class="leave" id="leave">Leave this site</button>
+</header>
+
+<noscript><p class="noscript">This page needs JavaScript to guide you through the questions. Please turn it on in your browser and reload the page.</p></noscript>
+
+<main id="main" tabindex="-1">
+
+  <!-- Home -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div class="hero-text">
+        <h1 tabindex="-1">Your Safety Matters. We're Here to Listen.</h1>
+        <p class="lead">If you have experienced something that made you feel uncomfortable, unsafe, or concerned, you can share it with us here. You will be treated with respect, and your concern will be handled sensitively.</p>
+        <button type="button" class="btn" data-go="step-1">Share a Concern</button>
+        <p class="reassure">You don't need to have all the answers. Share only what you feel comfortable sharing.</p>
+      </div>
+      <svg class="scene" viewBox="0 0 1440 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+        <circle cx="1090" cy="150" r="74" fill="#fdf6e3"/>
+        <path fill="#c9dfe4" d="M0 250c180-70 330-60 520-10s360 40 520-20 290-50 400-10v210H0z"/>
+        <path fill="#b3d2d0" d="M0 310c220-60 400-30 600 0s420 10 580-30 190-30 260-10v150H0z"/>
+        <path fill="#a3c6b8" d="M0 368c260-46 480-18 720-6s480-22 720-34v92H0z"/>
+        <path d="M800 236q230 34 640-18" fill="none" stroke="#2f5f66" stroke-width="3"/>
+        <g fill="#2f5f66">
+          <path d="M1010 249c-16 0-27-11-27-25 0-12 8-21 19-22 3-9 10-14 18-14 9 0 16 6 17 15l9 4-9 4c1 22-9 38-27 38z"/>
+          <path d="M990 232l-26 22 30-8z"/>
+        </g>
+        <g fill="#4f8a8b">
+          <path d="M1084 247c16 0 27-11 27-25 0-12-8-21-19-22-3-9-10-14-18-14-9 0-16 6-17 15l-9 4 9 4c-1 22 9 38 27 38z"/>
+          <path d="M1104 230l26 20-30-6z"/>
+        </g>
+        <circle cx="1024" cy="201" r="2.4" fill="#fff"/><circle cx="1070" cy="199" r="2.4" fill="#fff"/>
+      </svg>
+    </div>
+
+    <div class="wrap about">
+      <section>
+        <h2>What happens here</h2>
+        <ol class="path">
+          <li><h3>You share what you'd like to</h3><p>A few gentle questions, one at a time. You can skip any of them.</p></li>
+          <li><h3>You choose who to contact</h3><p>Anton Ibrahim or Thuraya Al-Twal. Whoever you feel more comfortable with.</p></li>
+          <li><h3>You send it yourself</h3><p>We prepare an email with your answers. Nothing is sent until you press Send.</p></li>
+        </ol>
+      </section>
+      <aside class="urgent">
+        <h2>If someone is in immediate danger</h2>
+        <p>Please contact your local emergency services, or go to someone you trust who is nearby. In Jordan, the emergency number is <strong>911</strong>. This website is not monitored for emergencies.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Guided questions -->
+  <section class="view" id="view-report" hidden>
+    <div class="wrap narrow">
+      <div class="progress">
+        <p id="progress-label">Step 1 of 7</p>
+        <div class="bar" role="progressbar" aria-labelledby="progress-label" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><span></span></div>
+      </div>
+
+      <form id="form" autocomplete="off" novalidate>
+
+        <section class="step" data-step="1">
+          <h1 id="q1" tabindex="-1">Could you tell us a little about what happened or what you'd like us to know?</h1>
+          <p class="hint" id="h1">Use your own words, in any language. There is no right or wrong way to say it.</p>
+          <textarea name="description" rows="9" dir="auto" aria-labelledby="q1" aria-describedby="h1 p1"></textarea>
+          <div class="prompts" id="p1">
+            <p>If you're not sure where to begin, these may help. You don't have to answer them.</p>
+            <ul>
+              <li>Did something happen to you personally?</li>
+              <li>Did you witness something that concerned you?</li>
+              <li>Is there something you would like to bring to our attention?</li>
+              <li>Is this related to something that happened during an activity, event, training, or interaction?</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="step" data-step="2" hidden>
+          <fieldset>
+            <legend><h1 tabindex="-1">Which of the following best describes your concern?</h1></legend>
+            <p class="hint">Choose as many as you like. If nothing fits, or you're unsure, that's completely fine.</p>
+            <div class="choices">
+              <label><input type="checkbox" name="types" value="Something that made me feel uncomfortable"><span>Something that made me feel uncomfortable</span></label>
+              <label><input type="checkbox" name="types" value="Inappropriate behaviour or communication"><span>Inappropriate behaviour or communication</span></label>
+              <label><input type="checkbox" name="types" value="Bullying, harassment, or discrimination"><span>Bullying, harassment, or discrimination</span></label>
+              <label><input type="checkbox" name="types" value="Unwanted attention or inappropriate conduct"><span>Unwanted attention or inappropriate conduct</span></label>
+              <label><input type="checkbox" name="types" value="Concerns about someone's safety or well-being"><span>Concerns about someone's safety or well-being</span></label>
+              <label><input type="checkbox" name="types" value="Abuse or exploitation"><span>Abuse or exploitation</span></label>
+              <label><input type="checkbox" name="types" value="Misuse of power or authority"><span>Misuse of power or authority</span></label>
+              <label><input type="checkbox" name="types" value="Something I witnessed"><span>Something I witnessed</span></label>
+              <label><input type="checkbox" name="types" value="Other / I'm not sure"><span>Other / I'm not sure</span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="step" data-step="3" hidden>
+          <h1 tabindex="-1">When and where did this happen?</h1>
+          <p class="hint">A rough idea is enough. Leave anything blank if you don't remember or would rather not say.</p>
+          <label class="field"><span>When did this happen?</span><small>For example: last Tuesday, or sometime in March</small><input type="text" name="when" dir="auto"></label>
+          <label class="field"><span>Where did it happen?</span><small>For example: a training room, a school, or online</small><input type="text" name="where" dir="auto"></label>
+          <fieldset>
+            <legend class="sub">Was it during any of these?</legend>
+            <div class="choices chips">
+              <label><input type="checkbox" name="settings" value="Event"><span>An event</span></label>
+              <label><input type="checkbox" name="settings" value="Activity"><span>An activity</span></label>
+              <label><input type="checkbox" name="settings" value="Training"><span>A training</span></label>
+              <label><input type="checkbox" name="settings" value="Workplace interaction"><span>A workplace interaction</span></label>
+              <label><input type="checkbox" name="settings" value="Online communication"><span>Online communication</span></label>
+              <label><input type="checkbox" name="settings" value="Somewhere else"><span>Somewhere else</span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="step" data-step="4" hidden>
+          <h1 tabindex="-1">Would you like to share any information about the people involved?</h1>
+          <p class="hint">All of this is optional. A description is fine if you don't know a name.</p>
+          <label class="field"><span>Name of the person involved</span><input type="text" name="person" dir="auto"></label>
+          <label class="field"><span>Their role or relationship to the situation</span><input type="text" name="role" dir="auto"></label>
+          <label class="field"><span>Names of anyone who may have seen or heard it</span><input type="text" name="witnesses" dir="auto"></label>
+        </section>
+
+        <section class="step" data-step="5" hidden>
+          <h1 id="q5" tabindex="-1">Is there anything else you would like us to know?</h1>
+          <p class="hint" id="h5">This could be how you're feeling, what would help you, or anything you haven't had a chance to say.</p>
+          <textarea name="more" rows="8" dir="auto" aria-labelledby="q5" aria-describedby="h5"></textarea>
+        </section>
+
+        <section class="step" data-step="6" hidden>
+          <h1 tabindex="-1">Would you feel comfortable sharing your contact details in case we need to follow up with you?</h1>
+          <p class="hint">Only if you'd like to. You can leave all of these blank.</p>
+          <label class="field"><span>Full name</span><input type="text" name="name" dir="auto"></label>
+          <label class="field"><span>Email address</span><input type="email" name="email" inputmode="email" dir="ltr"></label>
+          <label class="field"><span>Phone number</span><input type="tel" name="phone" inputmode="tel" dir="ltr"></label>
+          <div class="choices"><label><input type="checkbox" name="private" value="yes"><span>I'd prefer that my identity is not shared with others</span></label></div>
+          <p class="note"><strong>Good to know:</strong> your report is sent from your own email, so the person you contact will see the address it comes from, even if you leave this page blank.</p>
+        </section>
+
+        <section class="step" data-step="7" hidden>
+          <fieldset>
+            <legend><h1 tabindex="-1">Who would you feel more comfortable contacting about your concern?</h1></legend>
+            <p class="hint">Your report will be directed to the investigator you select, and only to them.</p>
+            <div class="people">
+              <label><input type="radio" name="investigator" value="anton"><span class="person">Anton Ibrahim</span></label>
+              <label><input type="radio" name="investigator" value="thuraya"><span class="person">Thuraya Al-Twal</span></label>
+            </div>
+          </fieldset>
+
+          <div id="send" aria-live="polite" hidden>
+            <a class="btn" id="contact">Contact</a>
+            <p class="hint" id="send-hint"></p>
+          </div>
+
+          <details id="review">
+            <summary>Read your report first</summary>
+            <pre id="preview" dir="auto" tabindex="0" aria-label="Your report"></pre>
+          </details>
+        </section>
+
+        <div class="nav">
+          <button type="button" class="btn quiet" id="back">Back</button>
+          <button type="submit" class="btn" id="next">Continue</button>
+        </div>
+        <p class="kept">Your answers stay on this page. Closing or refreshing it clears them.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Email opened -->
+  <section class="view" id="view-opened" hidden>
+    <div class="wrap narrow">
+      <h1 tabindex="-1">One last step: press Send in your email</h1>
+      <p class="lead" id="opened-text"></p>
+      <button type="button" class="btn" data-go="thanks">I've sent my email</button>
+      <div class="help">
+        <h2>If your email didn't open</h2>
+        <p>You can still send your report from any email account, such as Gmail or Outlook in your browser. Copy these two things into a new message:</p>
+        <div class="copies">
+          <button type="button" class="btn quiet" id="copy-address">Copy email address</button>
+          <button type="button" class="btn quiet" id="copy-report">Copy my report</button>
+        </div>
+        <p id="copy-status" role="status"></p>
+        <textarea id="manual" rows="8" readonly hidden aria-label="Text to copy"></textarea>
+        <button type="button" class="link" data-go="step-7">Go back to my report</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thank you -->
+  <section class="view" id="view-thanks" hidden>
+    <div class="wrap narrow">
+      <h1 tabindex="-1">Thank You for Sharing.</h1>
+      <p class="lead">We appreciate you taking the time to share your concern. Once your email is sent, it goes directly to the investigator you selected.</p>
+      <p>A copy stays in your email's Sent folder. If other people use your device or email account, you may want to delete it.</p>
+      <p>Speaking up can bring up a lot of feelings. If it would help, consider talking with someone you trust.</p>
+      <button type="button" class="btn quiet" id="finish">Clear my answers and finish</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>In immediate danger? Contact local emergency services or someone you trust.</p>
+  <button type="button" class="link" id="open-privacy">Privacy notice</button>
+</footer>
+
+<dialog id="privacy" aria-labelledby="privacy-title">
+  <h2 id="privacy-title" tabindex="-1">Privacy notice</h2>
+  <h3>Who receives your report</h3>
+  <p>Only the investigator you choose, Anton Ibrahim or Thuraya Al-Twal. It is sent from your own email account, so they will see your email address.</p>
+  <h3>What this website keeps</h3>
+  <p>Nothing you write. Your answers stay in this page on your device and are cleared when you close or refresh it. The site uses no cookies or tracking. The company that hosts the page may keep basic visit records, such as IP addresses.</p>
+  <h3>After you send it</h3>
+  <p>Your email provider and the investigator's email provider will each hold a copy, as with any email. The investigator may need to involve others to keep someone safe. You can ask them how your information will be used.</p>
+  <h3>What we can't promise</h3>
+  <p>We can't guarantee complete confidentiality or anonymity. "Leave this site" clears your answers and opens another page, but it does not remove this site from your browser history.</p>
+  <button type="button" class="btn" id="close-privacy">Close</button>
+</dialog>
+</body>
+</html>
