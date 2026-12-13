@@ -5,21 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#e3eff3">
+<meta name="theme-color" content="#fbfaf7">
 <meta name="description" content="A safe, respectful place to share something that made you feel uncomfortable, unsafe, or concerned.">
 <title>Safeguarding Support</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cfe3e6'/%3E%3Cpath d='M0 20q8-6 16 0t16 0a16 16 0 0 1-32 0' fill='%232c6e74'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 30V16a13 13 0 0 1 26 0v14z' fill='%232f7478'/%3E%3Ccircle cx='16' cy='15' r='4' fill='%23fbfaf7'/%3E%3Cpath d='M9 30v-2a7 7 0 0 1 14 0v2z' fill='%23fbfaf7'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=2">
-<script src="js/report.js?v=2" defer></script>
-<script src="js/app.js?v=2" defer></script>
+<link rel="stylesheet" href="css/styles.css?v=3">
+<script src="js/report.js?v=3" defer></script>
+<script src="js/app.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-mark" viewBox="0 0 32 32"><path d="M3 30V16a13 13 0 0 1 26 0v14z" fill="#2f7478"/><circle cx="16" cy="15" r="4" fill="#fbfaf7"/><path d="M9 30v-2a7 7 0 0 1 14 0v2z" fill="#fbfaf7"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 9.5h8M8 12.8h5"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.2 19.5a5.8 5.8 0 0 1 11.6 0"/><circle cx="17" cy="9.6" r="2.4"/><path d="M17.2 14.4a4.2 4.2 0 0 1 3.8 4.2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.8l8 5.9 8-5.9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.4 4.4L19 7.4"/></symbol>
+  <symbol id="i-care" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-leave" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h9"/></symbol>
+</svg>
+
 <header class="top">
-  <button type="button" class="brand" data-go="home">Safeguarding Support</button>
-  <button type="button" class="leave" id="leave">Leave this site</button>
+  <button type="button" class="brand" data-go="home"><svg class="mark" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg>Safeguarding Support</button>
+  <button type="button" class="leave" id="leave"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-leave"/></svg>Leave this site</button>
 </header>
 
 <noscript><p class="noscript">This page needs JavaScript to guide you through the questions. Please turn it on in your browser and reload the page.</p></noscript>
@@ -29,42 +39,57 @@
   <!-- Home -->
   <section class="view" id="view-home">
     <div class="hero">
-      <div class="hero-text">
-        <h1 tabindex="-1">Your Safety Matters. We're Here to Listen.</h1>
-        <p class="lead">If you have experienced something that made you feel uncomfortable, unsafe, or concerned, you can share it with us here. You will be treated with respect, and your concern will be handled sensitively.</p>
-        <button type="button" class="btn" data-go="step-1">Share a Concern</button>
-        <p class="reassure">You don't need to have all the answers. Share only what you feel comfortable sharing.</p>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1 tabindex="-1">Your Safety Matters. We're Here to Listen.</h1>
+          <p class="lead">If you have experienced something that made you feel uncomfortable, unsafe, or concerned, you can share it with us here. You will be treated with respect, and your concern will be handled sensitively.</p>
+          <button type="button" class="btn big" data-go="step-1">Share a Concern</button>
+          <p class="reassure">You don't need to have all the answers. Share only what you feel comfortable sharing.</p>
+        </div>
+        <svg class="shelter" viewBox="0 0 540 480" aria-hidden="true" focusable="false">
+          <path fill="#d5e5ef" d="M20 480V270a250 250 0 0 1 500 0v210z"/>
+          <path fill="#bfd9da" d="M78 480V276a192 192 0 0 1 384 0v204z"/>
+          <path fill="#cfdfcf" d="M134 480V282a136 136 0 0 1 272 0v198z"/>
+          <path fill="#fbf6ea" d="M186 480V290a84 84 0 0 1 168 0v190z"/>
+          <g fill="#7fa58c"><circle cx="122" cy="364" r="27"/><path d="M78 480v-34a44 44 0 0 1 88 0v34z"/></g>
+          <g fill="#2f7478"><circle cx="214" cy="318" r="31"/><path d="M162 480v-66a52 52 0 0 1 104 0v66z"/></g>
+          <g fill="#3f6385"><circle cx="322" cy="298" r="32"/><path d="M268 480v-84a54 54 0 0 1 108 0v84z"/></g>
+          <g fill="#8fb4cb"><circle cx="418" cy="372" r="25"/><path d="M376 480v-28a42 42 0 0 1 84 0v28z"/></g>
+        </svg>
       </div>
-      <svg class="scene" viewBox="0 0 1440 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
-        <circle cx="1090" cy="150" r="74" fill="#fdf6e3"/>
-        <path fill="#c9dfe4" d="M0 250c180-70 330-60 520-10s360 40 520-20 290-50 400-10v210H0z"/>
-        <path fill="#b3d2d0" d="M0 310c220-60 400-30 600 0s420 10 580-30 190-30 260-10v150H0z"/>
-        <path fill="#a3c6b8" d="M0 368c260-46 480-18 720-6s480-22 720-34v92H0z"/>
-        <path d="M800 236q230 34 640-18" fill="none" stroke="#2f5f66" stroke-width="3"/>
-        <g fill="#2f5f66">
-          <path d="M1010 249c-16 0-27-11-27-25 0-12 8-21 19-22 3-9 10-14 18-14 9 0 16 6 17 15l9 4-9 4c1 22-9 38-27 38z"/>
-          <path d="M990 232l-26 22 30-8z"/>
-        </g>
-        <g fill="#4f8a8b">
-          <path d="M1084 247c16 0 27-11 27-25 0-12-8-21-19-22-3-9-10-14-18-14-9 0-16 6-17 15l-9 4 9 4c-1 22 9 38 27 38z"/>
-          <path d="M1104 230l26 20-30-6z"/>
-        </g>
-        <circle cx="1024" cy="201" r="2.4" fill="#fff"/><circle cx="1070" cy="199" r="2.4" fill="#fff"/>
-      </svg>
     </div>
 
-    <div class="wrap about">
-      <section>
-        <h2>What happens here</h2>
-        <ol class="path">
-          <li><h3>You share what you'd like to</h3><p>A few gentle questions, one at a time. You can skip any of them.</p></li>
-          <li><h3>You choose who to contact</h3><p>Anton Al-Twal or Thuraya Ibrahim. Whoever you feel more comfortable with.</p></li>
-          <li><h3>You send it yourself</h3><p>We prepare an email with your answers. Nothing is sent until you press Send.</p></li>
-        </ol>
-      </section>
-      <aside class="urgent">
-        <h2>If someone is in immediate danger</h2>
-        <p>Please contact your local emergency services, or go to someone you trust who is nearby. In Jordan, the emergency number is <strong>911</strong>. This website is not monitored for emergencies.</p>
+    <section class="wrap how">
+      <h2>What happens here</h2>
+      <ol class="path">
+        <li><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"/></svg></span><h3>You share what you'd like to</h3><p>A few gentle questions, one at a time. You can skip any of them.</p></li>
+        <li><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-people"/></svg></span><h3>You choose who to contact</h3><p>Anton Al-Twal or Thuraya Ibrahim. Whoever you feel more comfortable with.</p></li>
+        <li><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></span><h3>You send it yourself</h3><p>We prepare an email with your answers. Nothing is sent until you press Send.</p></li>
+      </ol>
+    </section>
+
+    <section class="control">
+      <div class="wrap control-grid">
+        <div>
+          <h2>You're in control the whole way</h2>
+          <p>Everyone is welcome here. Whatever you share, and however much, is enough.</p>
+        </div>
+        <ul>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Skip any question you'd rather not answer</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Write in your own words, in any language</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Go back and change anything before you send</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Leave at any time. This website doesn't keep what you write</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <aside class="comfort home-comfort">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-care"/></svg>
+        <div>
+          <h2>If someone is in immediate danger</h2>
+          <p>Please contact your local emergency services, or go to someone you trust who is nearby. In Jordan, the emergency number is <strong>911</strong>. This website is not monitored for emergencies.</p>
+        </div>
       </aside>
     </div>
   </section>
@@ -73,13 +98,48 @@
   <section class="view" id="view-report" hidden>
     <div class="wrap narrow">
       <div class="progress">
-        <p id="progress-label">Step 1 of 7</p>
-        <div class="bar" role="progressbar" aria-labelledby="progress-label" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><span></span></div>
+        <p id="progress-label">Step 1 of 8</p>
+        <div class="bar" role="progressbar" aria-labelledby="progress-label" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"><span></span></div>
       </div>
 
-      <form id="form" autocomplete="off" novalidate>
+      <form id="form" class="card" autocomplete="off" novalidate>
 
         <section class="step" data-step="1">
+          <h1 tabindex="-1">Welcome. Let's start with a little about you.</h1>
+          <p class="hint">Share only what you're comfortable with. You can leave anything here blank.</p>
+
+          <fieldset class="assist">
+            <legend>Do you need immediate assistance right now?</legend>
+            <div class="choices pair">
+              <label><input type="radio" name="urgent" value="Yes"><span>Yes</span></label>
+              <label><input type="radio" name="urgent" value="No"><span>No</span></label>
+            </div>
+            <div role="status">
+              <div class="comfort" id="urgent-card" hidden>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-care"/></svg>
+                <div>
+                  <p>Your safety comes first. If you are in immediate danger or need urgent support, please contact local emergency services or someone you trust directly. This reporting form is not monitored as an emergency service.</p>
+                  <p>In Jordan, you can call <a href="tel:911">911</a>. You can still continue here whenever you're ready.</p>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="row">
+            <label class="field"><span>Full name</span><input type="text" name="name" dir="auto" placeholder="Enter your full name"></label>
+            <label class="field age"><span>Age</span><input type="text" name="age" inputmode="numeric" maxlength="3" placeholder="Enter your age"></label>
+          </div>
+          <fieldset>
+            <legend class="sub">Gender</legend>
+            <div class="choices chips">
+              <label><input type="radio" name="gender" value="Male"><span>Male</span></label>
+              <label><input type="radio" name="gender" value="Female"><span>Female</span></label>
+              <label><input type="radio" name="gender" value="Prefer not to say"><span>Prefer not to say</span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="step" data-step="2" hidden>
           <h1 id="q1" tabindex="-1">Could you tell us a little about what happened or what you'd like us to know?</h1>
           <p class="hint" id="h1">Use your own words, in any language. There is no right or wrong way to say it.</p>
           <textarea name="description" rows="9" dir="auto" aria-labelledby="q1" aria-describedby="h1 p1"></textarea>
@@ -94,7 +154,7 @@
           </div>
         </section>
 
-        <section class="step" data-step="2" hidden>
+        <section class="step" data-step="3" hidden>
           <fieldset>
             <legend><h1 tabindex="-1">Which of the following best describes your concern?</h1></legend>
             <p class="hint">Choose as many as you like. If nothing fits, or you're unsure, that's completely fine.</p>
@@ -115,7 +175,7 @@
           </fieldset>
         </section>
 
-        <section class="step" data-step="3" hidden>
+        <section class="step" data-step="4" hidden>
           <h1 tabindex="-1">When and where did this happen?</h1>
           <p class="hint">A rough idea is enough. Leave anything blank if you don't remember or would rather not say.</p>
           <label class="field"><span>When did this happen?</span><small>For example: last Tuesday, or sometime in March</small><input type="text" name="when" dir="auto"></label>
@@ -133,7 +193,7 @@
           </fieldset>
         </section>
 
-        <section class="step" data-step="4" hidden>
+        <section class="step" data-step="5" hidden>
           <h1 tabindex="-1">Would you like to share any information about the people involved?</h1>
           <p class="hint">All of this is optional. A description is fine if you don't know a name.</p>
           <label class="field"><span>Name of the person involved</span><input type="text" name="person" dir="auto"></label>
@@ -141,34 +201,33 @@
           <label class="field"><span>Names of anyone who may have seen or heard it</span><input type="text" name="witnesses" dir="auto"></label>
         </section>
 
-        <section class="step" data-step="5" hidden>
+        <section class="step" data-step="6" hidden>
           <h1 id="q5" tabindex="-1">Is there anything else you would like us to know?</h1>
           <p class="hint" id="h5">This could be how you're feeling, what would help you, or anything you haven't had a chance to say.</p>
           <textarea name="more" rows="8" dir="auto" aria-labelledby="q5" aria-describedby="h5"></textarea>
         </section>
 
-        <section class="step" data-step="6" hidden>
+        <section class="step" data-step="7" hidden>
           <h1 tabindex="-1">Would you feel comfortable sharing your contact details in case we need to follow up with you?</h1>
-          <p class="hint">Only if you'd like to. You can leave all of these blank.</p>
-          <label class="field"><span>Full name</span><input type="text" name="name" dir="auto"></label>
+          <p class="hint">Only if you'd like to. You can leave both of these blank.</p>
           <label class="field"><span>Email address</span><input type="email" name="email" inputmode="email" dir="ltr"></label>
           <label class="field"><span>Phone number</span><input type="tel" name="phone" inputmode="tel" dir="ltr"></label>
           <div class="choices"><label><input type="checkbox" name="private" value="yes"><span>I'd prefer that my identity is not shared with others</span></label></div>
           <p class="note"><strong>Good to know:</strong> your report is sent from your own email, so the person you contact will see the address it comes from, even if you leave this page blank.</p>
         </section>
 
-        <section class="step" data-step="7" hidden>
+        <section class="step" data-step="8" hidden>
           <fieldset>
             <legend><h1 tabindex="-1">Who would you feel more comfortable contacting about your concern?</h1></legend>
             <p class="hint">Your report will be directed to the investigator you select, and only to them.</p>
             <div class="people">
-              <label><input type="radio" name="investigator" value="anton"><span class="person">Anton Al-Twal</span></label>
-              <label><input type="radio" name="investigator" value="thuraya"><span class="person">Thuraya Ibrahim</span></label>
+              <label><input type="radio" name="investigator" value="anton"><span class="avatar" aria-hidden="true">A</span><span class="person">Anton Al-Twal</span></label>
+              <label><input type="radio" name="investigator" value="thuraya"><span class="avatar sage" aria-hidden="true">T</span><span class="person">Thuraya Ibrahim</span></label>
             </div>
           </fieldset>
 
           <div id="send" aria-live="polite" hidden>
-            <a class="btn" id="contact">Contact</a>
+            <a class="btn big" id="contact">Contact</a>
             <p class="hint" id="send-hint"></p>
           </div>
 
@@ -189,9 +248,14 @@
 
   <!-- Email opened -->
   <section class="view" id="view-opened" hidden>
-    <div class="wrap narrow">
+    <div class="wrap narrow"><div class="card">
+      <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></span>
       <h1 tabindex="-1">One last step: press Send in your email</h1>
       <p class="lead" id="opened-text"></p>
+      <div class="comfort" id="urgent-reminder" hidden>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-care"/></svg>
+        <div><p>You mentioned needing help right now. Email may not be read straight away, so please also contact local emergency services or someone you trust directly. In Jordan, you can call <a href="tel:911">911</a>.</p></div>
+      </div>
       <button type="button" class="btn" data-go="thanks">I've sent my email</button>
       <div class="help">
         <h2>If your email didn't open</h2>
@@ -202,20 +266,21 @@
         </div>
         <p id="copy-status" role="status"></p>
         <textarea id="manual" rows="8" readonly hidden aria-label="Text to copy"></textarea>
-        <button type="button" class="link" data-go="step-7">Go back to my report</button>
+        <button type="button" class="link" data-go="step-8">Go back to my report</button>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <!-- Thank you -->
   <section class="view" id="view-thanks" hidden>
-    <div class="wrap narrow">
+    <div class="wrap narrow"><div class="card">
+      <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-care"/></svg></span>
       <h1 tabindex="-1">Thank You for Sharing.</h1>
       <p class="lead">We appreciate you taking the time to share your concern. Once your email is sent, it goes directly to the investigator you selected.</p>
       <p>A copy stays in your email's Sent folder. If other people use your device or email account, you may want to delete it.</p>
       <p>Speaking up can bring up a lot of feelings. If it would help, consider talking with someone you trust.</p>
       <button type="button" class="btn quiet" id="finish">Clear my answers and finish</button>
-    </div>
+    </div></div>
   </section>
 </main>
 

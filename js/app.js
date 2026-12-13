@@ -15,16 +15,33 @@
     const d = new FormData(form);
     const text = (k) => String(d.get(k) || '').trim();
     return {
+      name: text('name'), age: text('age'), gender: text('gender'), urgent: text('urgent'),
       description: text('description'), types: d.getAll('types'),
       otherText: $('#other').checked ? text('otherText') : '',
       when: text('when'), where: text('where'), settings: d.getAll('settings'),
       person: text('person'), role: text('role'), witnesses: text('witnesses'),
-      more: text('more'), name: text('name'), email: text('email'), phone: text('phone'),
+      more: text('more'), email: text('email'), phone: text('phone'),
       private: d.has('private')
     };
   }
   const chosen = () => INVESTIGATORS[new FormData(form).get('investigator')];
-  const hasAnything = () => { const a = answers(); return hasContent(a) || !!(a.name || a.email || a.phone); };
+  const hasAnything = () => { const a = answers(); return hasContent(a) || !!(a.name || a.age || a.gender || a.urgent || a.email || a.phone); };
+
+  // "Yes" shows a supportive message. It never blocks or redirects.
+  const showUrgent = () => {
+    const yes = answers().urgent === 'Yes';
+    $('#urgent-card').hidden = !yes;
+    $('#urgent-reminder').hidden = !yes;
+  };
+  document.querySelectorAll('[name=urgent]').forEach((x) => x.addEventListener('change', showUrgent));
+
+  // Age: numbers only, including Arabic numerals.
+  $('[name=age]').addEventListener('input', (e) => {
+    e.target.value = e.target.value
+      .replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x0660)
+      .replace(/[\u06f0-\u06f9]/g, (d) => d.charCodeAt(0) - 0x06f0)
+      .replace(/\D/g, '');
+  });
 
   // The last concern option opens a space to write.
   const showOther = () => { $('#other-box').hidden = !$('#other').checked; };
@@ -33,6 +50,7 @@
   function clearAll() {
     form.reset();
     showOther();
+    showUrgent();
     $('#preview').textContent = '';
     $('#manual').value = '';
     $('#manual').hidden = true;

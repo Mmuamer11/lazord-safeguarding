@@ -16,7 +16,7 @@
   const line = (label, value) => (value ? label + ': ' + value : '');
 
   function hasContent(a) {
-    return Boolean(a.description || a.types.length || a.when || a.where || a.settings.length ||
+    return Boolean(a.description || a.types.length || a.otherText || a.when || a.where || a.settings.length ||
       a.person || a.role || a.witnesses || a.more);
   }
 
@@ -24,6 +24,10 @@
     const parts = [
       investigator ? 'Dear ' + investigator.first + ',' : '',
       'I would like to share a safeguarding concern with you. Please treat this message as confidential.',
+      section('About me', [
+        line('Name', a.name), line('Age', a.age), line('Gender', a.gender),
+        line('Do I need immediate assistance right now', a.urgent)
+      ]),
       section('What I would like you to know', [a.description]),
       section('Type of concern', [...a.types.map((t) => '- ' + t), line('In my own words', a.otherText)]),
       section('When and where', [
@@ -34,7 +38,7 @@
       ]),
       section('Additional information', [a.more]),
       section('My contact details', [
-        line('Name', a.name), line('Email', a.email), line('Phone', a.phone),
+        line('Email', a.email), line('Phone', a.phone),
         a.private ? 'I would prefer that my identity is not shared with others.' : ''
       ]),
       'Thank you.'
