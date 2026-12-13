@@ -58,7 +58,7 @@
         <h2>What happens here</h2>
         <ol class="path">
           <li><h3>You share what you'd like to</h3><p>A few gentle questions, one at a time. You can skip any of them.</p></li>
-          <li><h3>You choose who to contact</h3><p>Anton Ibrahim or Thuraya Al-Twal. Whoever you feel more comfortable with.</p></li>
+          <li><h3>You choose who to contact</h3><p>Anton Al-Twal or Thuraya Ibrahim. Whoever you feel more comfortable with.</p></li>
           <li><h3>You send it yourself</h3><p>We prepare an email with your answers. Nothing is sent until you press Send.</p></li>
         </ol>
       </section>
@@ -107,7 +107,10 @@
               <label><input type="checkbox" name="types" value="Abuse or exploitation"><span>Abuse or exploitation</span></label>
               <label><input type="checkbox" name="types" value="Misuse of power or authority"><span>Misuse of power or authority</span></label>
               <label><input type="checkbox" name="types" value="Something I witnessed"><span>Something I witnessed</span></label>
-              <label><input type="checkbox" name="types" value="Other / I'm not sure"><span>Other / I'm not sure</span></label>
+              <label><input type="checkbox" name="types" value="Other / I'm not sure" id="other" aria-controls="other-box"><span>Other / I'm not sure</span></label>
+              <div id="other-box" hidden>
+                <label class="field"><span>Would you like to tell us about it in your own words?</span><small>Only if you'd like to. You can also leave this blank.</small><textarea name="otherText" rows="5" dir="auto"></textarea></label>
+              </div>
             </div>
           </fieldset>
         </section>
@@ -159,8 +162,8 @@
             <legend><h1 tabindex="-1">Who would you feel more comfortable contacting about your concern?</h1></legend>
             <p class="hint">Your report will be directed to the investigator you select, and only to them.</p>
             <div class="people">
-              <label><input type="radio" name="investigator" value="anton"><span class="person">Anton Ibrahim</span></label>
-              <label><input type="radio" name="investigator" value="thuraya"><span class="person">Thuraya Al-Twal</span></label>
+              <label><input type="radio" name="investigator" value="anton"><span class="person">Anton Al-Twal</span></label>
+              <label><input type="radio" name="investigator" value="thuraya"><span class="person">Thuraya Ibrahim</span></label>
             </div>
           </fieldset>
 
@@ -224,7 +227,7 @@
 <dialog id="privacy" aria-labelledby="privacy-title">
   <h2 id="privacy-title" tabindex="-1">Privacy notice</h2>
   <h3>Who receives your report</h3>
-  <p>Only the investigator you choose, Anton Ibrahim or Thuraya Al-Twal. It is sent from your own email account, so they will see your email address.</p>
+  <p>Only the investigator you choose, Anton Al-Twal or Thuraya Ibrahim. It is sent from your own email account, so they will see your email address.</p>
   <h3>What this website keeps</h3>
   <p>Nothing you write. Your answers stay in this page on your device and are cleared when you close or refresh it. The site uses no cookies or tracking. The company that hosts the page may keep basic visit records, such as IP addresses.</p>
   <h3>After you send it</h3>

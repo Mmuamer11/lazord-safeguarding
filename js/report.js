@@ -4,8 +4,8 @@
 
   // The only place recipient details are defined.
   const INVESTIGATORS = {
-    anton: { name: 'Anton Ibrahim', first: 'Anton', email: 'tibrahime@injaz.org.jo' },
-    thuraya: { name: 'Thuraya Al-Twal', first: 'Thuraya', email: 'aaltwal@injaz.org.jo' }
+    anton: { name: 'Anton Al-Twal', first: 'Anton', email: 'aaltwal@injaz.org.jo' },
+    thuraya: { name: 'Thuraya Ibrahim', first: 'Thuraya', email: 'tibrahime@injaz.org.jo' }
   };
   const SUBJECT = 'Confidential Safeguarding Report';
 
@@ -25,7 +25,7 @@
       investigator ? 'Dear ' + investigator.first + ',' : '',
       'I would like to share a safeguarding concern with you. Please treat this message as confidential.',
       section('What I would like you to know', [a.description]),
-      section('Type of concern', a.types.map((t) => '- ' + t)),
+      section('Type of concern', [...a.types.map((t) => '- ' + t), line('In my own words', a.otherText)]),
       section('When and where', [
         line('When', a.when), line('Where', a.where), line('During', a.settings.join(', '))
       ]),

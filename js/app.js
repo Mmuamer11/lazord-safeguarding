@@ -16,6 +16,7 @@
     const text = (k) => String(d.get(k) || '').trim();
     return {
       description: text('description'), types: d.getAll('types'),
+      otherText: $('#other').checked ? text('otherText') : '',
       when: text('when'), where: text('where'), settings: d.getAll('settings'),
       person: text('person'), role: text('role'), witnesses: text('witnesses'),
       more: text('more'), name: text('name'), email: text('email'), phone: text('phone'),
@@ -25,8 +26,13 @@
   const chosen = () => INVESTIGATORS[new FormData(form).get('investigator')];
   const hasAnything = () => { const a = answers(); return hasContent(a) || !!(a.name || a.email || a.phone); };
 
+  // The last concern option opens a space to write.
+  const showOther = () => { $('#other-box').hidden = !$('#other').checked; };
+  $('#other').addEventListener('change', showOther);
+
   function clearAll() {
     form.reset();
+    showOther();
     $('#preview').textContent = '';
     $('#manual').value = '';
     $('#manual').hidden = true;
