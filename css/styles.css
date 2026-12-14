@@ -52,8 +52,9 @@ h1:focus, dialog h2:focus { outline: none; }
   padding: .75rem clamp(1.25rem, 4vw, 3rem); background: #fff; box-shadow: 0 1px 0 var(--hairline);
 }
 .brand, .link { background: none; border: 0; padding: .3rem 0; cursor: pointer; }
-.brand { display: flex; align-items: center; gap: .65rem; font-weight: 650; text-align: start; line-height: 1.2; }
-.mark { flex: none; width: 2rem; height: 2rem; }
+.brand { display: flex; align-items: center; gap: 1rem; font-weight: 650; text-align: start; line-height: 1.2; }
+.brand img { flex: none; display: block; width: auto; height: 2.75rem; }
+.brand span { padding-inline-start: 1rem; border-inline-start: 1.5px solid var(--hairline); line-height: 2rem; }
 .leave {
   display: flex; align-items: center; gap: .5rem; border: 1.5px solid var(--line); border-radius: 99px; background: #fff;
   padding: .45rem 1.1rem .45rem .9rem; font-size: 1rem; cursor: pointer; white-space: nowrap; transition: background-color .2s, border-color .2s;
@@ -272,7 +273,9 @@ dialog .btn { margin-top: 1.6rem; }
 @media (max-width: 38rem) {
   .wrap { width: calc(100% - 2rem); }
   .top { padding: .6rem 1rem; gap: .6rem; }
-  .brand { font-size: 1.05rem; gap: .5rem; }
+  .brand { flex-direction: column; align-items: flex-start; font-size: 1rem; gap: .3rem; }
+  .brand img { height: 2.2rem; }
+  .brand span { padding: 0; border: 0; line-height: 1.2; }
   .leave { padding: .45rem .9rem; }
   .leave .icon { display: none; }
   .wrap.narrow { padding-block: 1.5rem 3rem; }
