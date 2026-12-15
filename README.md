@@ -1,4 +1,4 @@
-# Safeguarding Support
+# Safeguarding & Support
 
 A calm, guided way to share a safeguarding concern. Plain HTML, CSS and JavaScript: no backend, no accounts, no keys, no storage.
 
