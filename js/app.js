@@ -1,10 +1,14 @@
 (function () {
   'use strict';
-  const { INVESTIGATORS, SUBJECT, hasContent, body, mailto, tel } = window.Report;
+  const { INVESTIGATORS, subject, nameOf, firstOf, hasContent, body, mailto, tel } = window.Report;
+  const { t } = window.I18n;
+  const lang = () => window.I18n.lang();
   const $ = (s) => document.querySelector(s);
   const form = $('#form');
   const steps = [...document.querySelectorAll('.step')];
   const LAST = steps.length;
+  // Pages that have their own address, so they can be linked to and reloaded.
+  const PAGES = ['understand', 'policies'];
   // Windows silently ignores mailto links longer than about 2,000 characters.
   const MAX_LINK = /Windows/i.test(navigator.userAgent) ? 1950 : 7500;
   let current = 'home';
@@ -26,6 +30,22 @@
       email: text('email'), phone: text('phone'), private: d.has('private')
     };
   }
+  // In Arabic, the email uses the Arabic wording of each choice, exactly as it was shown.
+  function forEmail(a) {
+    if (lang() !== 'ar') return a;
+    const shown = (name, value) => {
+      if (!value) return value;
+      const input = [...form.querySelectorAll('[name="' + name + '"]')].find((x) => x.value === value);
+      const label = input && input.closest('label').querySelector('span');
+      return label ? label.textContent.trim() : value;
+    };
+    return Object.assign({}, a, {
+      gender: shown('gender', a.gender), urgent: shown('urgent', a.urgent), brought: shown('brought', a.brought),
+      related: shown('related', a.related), mode: shown('mode', a.mode), relation: shown('relation', a.relation),
+      types: a.types.map((v) => shown('types', v)), settings: a.settings.map((v) => shown('settings', v))
+    });
+  }
+  const letter = (a, who) => body(forEmail(a), who, lang());
   const chosen = () => INVESTIGATORS[new FormData(form).get('investigator')];
   const hasAnything = () => {
     const a = answers();
@@ -46,7 +66,7 @@
   }
   function callButton(who) {
     const link = tel(who);
-    const b = el(link ? 'a' : 'button', 'btn call', 'Call ' + who.first);
+    const b = el(link ? 'a' : 'button', 'btn call', t('call', { name: firstOf(who, lang()) }));
     if (link) {
       b.href = link;
       b.addEventListener('click', stay);
@@ -56,22 +76,21 @@
     }
     return b;
   }
-  document.querySelectorAll('[data-calls]').forEach((box) => {
-    Object.values(INVESTIGATORS).forEach((who, i) => {
-      const card = el('div', 'call-card');
-      const avatar = el('span', i ? 'avatar alt' : 'avatar', who.first[0]);
-      avatar.setAttribute('aria-hidden', 'true');
-      const number = el('span', 'number', tel(who) ? who.phone : 'Phone number to be added');
-      if (tel(who)) number.dir = 'ltr';
-      const info = el('div');
-      info.append(el('strong', '', who.name), number);
-      card.append(avatar, info, callButton(who));
-      box.append(card);
+  function buildCalls() {
+    document.querySelectorAll('[data-calls]').forEach((box) => {
+      box.replaceChildren(...Object.values(INVESTIGATORS).map((who, i) => {
+        const card = el('div', 'call-card');
+        const avatar = el('span', i ? 'avatar alt' : 'avatar', firstOf(who, lang())[0]);
+        avatar.setAttribute('aria-hidden', 'true');
+        const number = el('span', 'number', tel(who) ? who.phone : t('noNumber'));
+        if (tel(who)) number.dir = 'ltr';
+        const info = el('div');
+        info.append(el('strong', '', nameOf(who, lang())), number);
+        card.append(avatar, info, callButton(who));
+        return card;
+      }));
     });
-  });
-
-  if (!Object.values(INVESTIGATORS).every(tel)) {
-    $('#call-note').textContent = 'A phone number is still being added. You can also carry on with the questions below and contact either of them by email.';
+    $('#call-note').textContent = Object.values(INVESTIGATORS).every(tel) ? t('callNote') : t('callNoteMissing');
   }
 
   // "Yes" shows both investigators to call. It never blocks or redirects.
@@ -85,8 +104,8 @@
   // Age: numbers only, including Arabic numerals.
   $('[name=age]').addEventListener('input', (e) => {
     e.target.value = e.target.value
-      .replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x0660)
-      .replace(/[\u06f0-\u06f9]/g, (d) => d.charCodeAt(0) - 0x06f0)
+      .replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x0660)
+      .replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x06f0)
       .replace(/\D/g, '');
   });
 
@@ -118,6 +137,7 @@
     form.reset();
     settingsEdited = false;
     furthest = 1;
+    opened = null;
     showShare();
     showOther();
     showUrgent();
@@ -134,17 +154,23 @@
   let furthest = 1;
   const stages = steps.map((s, i) => {
     const li = el('li');
-    const b = el('button', '', s.dataset.title);
+    const b = el('button');
     b.type = 'button';
     b.addEventListener('click', () => go('step-' + (i + 1)));
     li.append(b);
     $('#stages').append(li);
     return b;
   });
+  const stepTitle = (n) => t('steps')[n - 1];
+  function progress(n) {
+    $('#progress-label').textContent = t('stepOf', { n, total: LAST });
+    $('#progress-title').textContent = stepTitle(n);
+  }
   function show(name, focus) {
     const step = /^step-(\d)$/.exec(name);
     // After answers are cleared, the browser's Back button must not reopen the send screens.
     if ((name === 'opened' || name === 'thanks') && !chosen()) name = 'home';
+    if (!step && !document.getElementById('view-' + name)) name = 'home';
     const view = step ? 'report' : name;
     document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== 'view-' + view; });
     if (step) {
@@ -156,8 +182,7 @@
         b.classList.toggle('done', i + 1 < n);
         if (i + 1 === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       });
-      $('#progress-label').textContent = 'Step ' + n + ' of ' + LAST;
-      $('#progress-title').textContent = steps[n - 1].dataset.title;
+      progress(n);
       $('.bar').setAttribute('aria-valuenow', n);
       $('.bar span').style.width = (n / LAST) * 100 + '%';
       $('#next').hidden = n === LAST;
@@ -168,16 +193,19 @@
     current = name;
     window.scrollTo(0, 0);
     if (focus) {
-      const h = [...document.querySelectorAll('.view:not([hidden]) h1')].find((el) => !el.closest('[hidden]'));
+      const h = [...document.querySelectorAll('.view:not([hidden]) h1')].find((x) => !x.closest('[hidden]'));
       if (h) h.focus({ preventScroll: true });
     }
   }
+  // Only the two reading pages get an address of their own; the questions never do.
+  const address = (name) => location.pathname + location.search + (PAGES.includes(name) ? '#' + name : '');
   function go(name) {
     if (name === current) return;
-    history.pushState({ screen: name }, '');
+    history.pushState({ screen: name }, '', address(name));
     show(name, true);
   }
-  history.replaceState({ screen: 'home' }, '');
+  const first = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  history.replaceState({ screen: first }, '', address(first));
   window.addEventListener('popstate', (e) => show((e.state && e.state.screen) || 'home', true));
 
   document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
@@ -193,28 +221,30 @@
   function prepare() {
     const a = answers();
     const who = chosen();
-    $('#preview').textContent = body(a, who);
+    $('#preview').textContent = letter(a, who);
     $('#send').hidden = !who;
     if (!who) return;
-    let link = mailto(who, body(a, who));
+    let link = mailto(who, letter(a, who), lang());
     mustPaste = link.length > MAX_LINK;
     if (mustPaste) {
-      link = mailto(who, '[Please paste your copied report here]');
+      link = mailto(who, t('pastePlaceholder'), lang());
     }
     $('#contact').href = link;
     // Someone who would rather talk gets the Call button first.
     const talk = a.share === 'talk';
     const canCall = talk && !!tel(who);
-    $('#call-slot').replaceChildren(...(canCall ? [callButton(who), el('span', 'number', who.phone)] : []));
-    $('#contact').textContent = (talk ? 'Email ' : 'Contact ') + who.first;
+    const number = el('span', 'number', who.phone);
+    number.dir = 'ltr';
+    $('#call-slot').replaceChildren(...(canCall ? [callButton(who), number] : []));
+    $('#contact').textContent = t(talk ? 'email' : 'contact', { name: firstOf(who, lang()) });
     $('#contact').classList.toggle('quiet', canCall);
     $('#send-hint').textContent = talk && !mustPaste
-      ? 'The email says you would prefer to talk, and includes only the answers you have already given. You can change anything before you send it.'
+      ? t('hintTalk')
       : mustPaste
-      ? 'Your report is too long to be filled in automatically. This button copies it and opens your email, where you can paste it.'
+      ? t('hintPaste')
       : hasContent(a)
-        ? 'This opens your email with your report already written. You can change anything before you send it.'
-        : "You haven't written anything yet, and that's okay. You can write in the email instead, or go back.";
+        ? t('hintReady')
+        : t('hintEmpty');
   }
   document.querySelectorAll('[data-step="8"] input').forEach((x) => x.addEventListener('input', prepare));
 
@@ -224,28 +254,122 @@
     const manual = $('#manual');
     manual.hidden = ok;
     manual.value = ok ? '' : text;
-    const message = ok ? done : 'Your browser did not allow copying. Please select and copy the text below.';
+    const message = ok ? done : t('copyFailed');
     $('#copy-status').textContent = message;
     return message;
   }
 
+  // Remembered so the message can be shown again in the other language.
+  let opened = null;
+  const showOpened = () => {
+    if (opened) $('#opened-text').textContent = t(opened.paste ? 'openedPaste' : 'opened', { name: nameOf(opened.who, lang()) });
+  };
   $('#contact').addEventListener('click', () => {
     const who = chosen();
     stay();
     const paste = mustPaste;
-    const copied = paste ? copy(body(answers(), who), 'Your report has been copied. Paste it into your email.') : null;
+    const copied = paste ? copy(letter(answers(), who), t('copiedPaste')) : null;
     // Let the browser follow the email link before the screen changes.
     setTimeout(async () => {
-      $('#opened-text').textContent = paste
-        ? 'An email to ' + who.name + ' should now be open. Paste your report into it, then press Send. Nothing is sent until you do.'
-        : 'An email to ' + who.name + ' should now be open with your report inside. Nothing is sent until you press Send.';
+      opened = { who, paste };
+      showOpened();
       go('opened');
       if (copied) $('#copy-status').textContent = await copied;
     }, 400);
   });
-  $('#copy-address').addEventListener('click', () => copy(chosen().email, 'Email address copied.'));
+  $('#copy-address').addEventListener('click', () => copy(chosen().email, t('copiedAddress')));
   $('#copy-report').addEventListener('click', () =>
-    copy(body(answers(), chosen()), 'Report copied. You can use the subject "' + SUBJECT + '".'));
+    copy(letter(answers(), chosen()), t('copiedReport', { subject: subject(lang()) })));
+
+  /* ---------- Policies ---------- */
+  // Official documents come from js/policies.js. Until there are any, the neutral message shows.
+  const inLang = (field) => {
+    if (!field) return { text: '', lang: lang() };
+    if (typeof field === 'string') return { text: field, lang: '' };
+    const other = lang() === 'ar' ? 'en' : 'ar';
+    return field[lang()] ? { text: field[lang()], lang: lang() } : { text: field[other] || '', lang: other };
+  };
+  const icon = (id, className) => {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'icon' + (className ? ' ' + className : ''));
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    const use = document.createElementNS(ns, 'use');
+    use.setAttribute('href', '#' + id);
+    svg.append(use);
+    return svg;
+  };
+  const isPdf = (f) => typeof f === 'string' && /\.pdf$/i.test(f) && !/^\s*(javascript|data):/i.test(f);
+  function formatDate(iso) {
+    const d = new Date(String(iso) + 'T12:00:00');
+    if (isNaN(d)) return String(iso || '');
+    return new Intl.DateTimeFormat(lang() === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+  }
+  function renderPolicies() {
+    const docs = (Array.isArray(window.POLICIES) ? window.POLICIES : []).filter((p) => p && isPdf(p.file) && p.title);
+    $('#docs-empty').hidden = docs.length > 0;
+    $('#docs-preview').hidden = docs.length > 0;
+    $('#docs').hidden = docs.length === 0;
+    const names = t('langNames');
+    $('#docs').replaceChildren(...docs.map((p) => {
+      const title = inLang(p.title);
+      const desc = inLang(p.description);
+      const li = el('li', 'doc');
+      const top = el('div', 'doc-top');
+      const file = el('span', 'file');
+      file.append(icon('i-doc'), el('b', '', 'PDF'));
+      const text = el('div', 'doc-text');
+      const h = el('h3', '', title.text);
+      if (title.lang && title.lang !== lang()) h.lang = title.lang;
+      text.append(h);
+      if (desc.text) {
+        const para = el('p', '', desc.text);
+        if (desc.lang && desc.lang !== lang()) para.lang = desc.lang;
+        text.append(para);
+      }
+      top.append(file, text);
+      const meta = el('dl', 'meta');
+      const item = (id, label, value) => {
+        const row = el('div');
+        row.append(icon(id), el('dt', '', label), el('dd', '', value));
+        meta.append(row);
+      };
+      if (p.published) item('i-calendar', t('published'), formatDate(p.published));
+      const langs = (Array.isArray(p.languages) ? p.languages : []).map((c) => names[c] || c);
+      if (langs.length) item('i-globe', t('language'), langs.join(t('and')));
+      const actions = el('div', 'doc-actions');
+      const view = el('a', 'btn sm');
+      view.href = p.file;
+      view.target = '_blank';
+      view.rel = 'noopener';
+      view.setAttribute('aria-label', t('viewDoc', { title: title.text }));
+      view.append(icon('i-eye'), el('span', '', t('view')));
+      const down = el('a', 'btn sm quiet');
+      down.href = p.file;
+      down.setAttribute('download', '');
+      down.setAttribute('aria-label', t('downloadDoc', { title: title.text }));
+      down.append(icon('i-download'), el('span', '', t('download')));
+      actions.append(view, down);
+      li.append(top, meta, actions);
+      return li;
+    }));
+  }
+
+  /* ---------- Switching language ---------- */
+  function refresh() {
+    buildCalls();
+    stages.forEach((b, i) => { b.textContent = stepTitle(i + 1); });
+    const step = /^step-(\d)$/.exec(current);
+    if (step) progress(Number(step[1]));
+    if (current === 'step-' + LAST) prepare();
+    showOpened();
+    $('#copy-status').textContent = '';
+    renderPolicies();
+  }
+  window.I18n.onChange(refresh);
+  refresh();
+  show(first);
 
   /* ---------- Leaving and clearing ---------- */
   $('#finish').addEventListener('click', () => { clearAll(); go('home'); });

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,12 +10,14 @@
 <title>Safeguarding &amp; Support</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 30V16a13 13 0 0 1 26 0v14z' fill='%232f86c1'/%3E%3Ccircle cx='16' cy='15' r='4' fill='%23ffffff'/%3E%3Cpath d='M9 30v-2a7 7 0 0 1 14 0v2z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=5">
-<script src="js/report.js?v=5" defer></script>
-<script src="js/app.js?v=5" defer></script>
+<link rel="stylesheet" href="css/styles.css?v=6">
+<script src="js/i18n.js?v=6" defer></script>
+<script src="js/report.js?v=6" defer></script>
+<script src="js/policies.js?v=6" defer></script>
+<script src="js/app.js?v=6" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
 
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-talk" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 9.5h8M8 12.8h5"/></symbol>
@@ -31,14 +33,23 @@
   <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.4L16.2 4.4a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.4 19z"/><path d="M14.2 6.4l3.4 3.4"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.6 3.8L9.8 8 8 9.9a12.6 12.6 0 0 0 6.1 6.1l1.9-1.8 4.2 2.2v2.8a1.8 1.8 0 0 1-2 1.8A16.4 16.4 0 0 1 3 5.8a1.8 1.8 0 0 1 1.8-2z"/></symbol>
   <symbol id="i-place" viewBox="0 0 24 24"><path d="M12 21s-6.8-6-6.8-11a6.8 6.8 0 0 1 13.6 0c0 5-6.8 11-6.8 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 18.5V5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12"/><path d="M9 7.5h6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 16.5h4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
 </svg>
 
 <header class="top">
-  <button type="button" class="brand" data-go="home"><img src="img/lazord-foundation.png" alt="Lazord Foundation" width="1600" height="504"><span>Safeguarding &amp; Support</span></button>
-  <button type="button" class="leave" id="leave"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-leave"/></svg>Leave this site</button>
+  <button type="button" class="brand" data-go="home"><img src="img/lazord-foundation.png" alt="Lazord Foundation" data-t-attr="alt:brandAlt" width="1600" height="504"><span data-t="brand">Safeguarding &amp; Support</span></button>
+  <div class="tools">
+    <button type="button" class="lang" id="lang" lang="ar"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span>العربية</span></button>
+    <button type="button" class="leave" id="leave"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-leave"/></svg><span data-t="leave">Leave this site</span></button>
+  </div>
 </header>
 
-<noscript><p class="noscript">This page needs JavaScript to guide you through the questions. Please turn it on in your browser and reload the page.</p></noscript>
+<noscript><p class="noscript">This page needs JavaScript to guide you through the questions. Please turn it on in your browser and reload the page.<br><span lang="ar" dir="rtl">تحتاج هذه الصفحة إلى JavaScript لإرشادك خلال الأسئلة. يُرجى تفعيله في المتصفح ثم إعادة تحميل الصفحة.</span></p></noscript>
 
 <main id="main" tabindex="-1">
 
@@ -47,10 +58,10 @@
     <div class="hero">
       <div class="wrap hero-grid">
         <div class="hero-text">
-          <h1 tabindex="-1">Your Safety Matters. We're Here to Listen.</h1>
-          <p class="lead">If something has made you feel uncomfortable, unsafe, or concerned, you can share it with us here, gently and at your own pace.</p>
-          <button type="button" class="btn big" data-go="step-1">Share a Concern</button>
-          <p class="reassure">You don't need to have all the answers. Share only what you feel comfortable sharing.</p>
+          <h1 tabindex="-1" data-t="heroTitle">Your Safety Matters. We're Here to Listen.</h1>
+          <p class="lead" data-t="heroLead">If something has made you feel uncomfortable, unsafe, or concerned, you can share it with us here, gently and at your own pace.</p>
+          <button type="button" class="btn big" data-go="step-1" data-t="raise">Raise a Concern</button>
+          <p class="reassure" data-t="heroReassure">You don't need to have all the answers. Share only what you feel comfortable sharing.</p>
         </div>
         <svg class="shelter" viewBox="0 0 560 500" aria-hidden="true" focusable="false">
           <defs>
@@ -71,12 +82,48 @@
       </div>
     </div>
 
+    <!-- The three pathways -->
+    <section class="wrap paths-sec" aria-labelledby="paths-title">
+      <div class="paths-head">
+        <h2 id="paths-title" data-t="pathsTitle">Where would you like to begin?</h2>
+        <p data-t="pathsLead">Three ways in. Choose whichever feels right for you.</p>
+      </div>
+      <div class="paths">
+        <article class="path raise" aria-labelledby="p-raise">
+          <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"/></svg></span>
+          <p class="tag" data-t="raiseTag">Support, whenever you need it</p>
+          <h3 id="p-raise" data-t="raise">Raise a Concern</h3>
+          <p data-t="raiseText">Whether something happened to you or to someone else, you can tell us about it here. You don't need to be certain, and you don't need every detail.</p>
+          <ul>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span data-t="raisePoint1">One gentle question at a time, and you can skip any of them</span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span data-t="raisePoint2">It goes only to the person you choose to contact</span></li>
+            <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span data-t="raisePoint3">Nothing is sent until you press Send in your own email</span></li>
+          </ul>
+          <button type="button" class="btn big light" data-go="step-1"><span data-t="raise">Raise a Concern</span><svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+        </article>
+
+        <article class="path understand" aria-labelledby="p-understand">
+          <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span>
+          <h3 id="p-understand" data-t="understandTitle">Understand Safeguarding</h3>
+          <p data-t="understandText">What safeguarding means, why it matters, and how it helps everyone feel safe and respected.</p>
+          <button type="button" class="btn quiet" data-go="understand"><span data-t="learnMore">Learn More</span><svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+        </article>
+
+        <article class="path policies" aria-labelledby="p-policies">
+          <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span>
+          <h3 id="p-policies" data-t="policiesTitle">Read Policies</h3>
+          <p data-t="policiesText">Official safeguarding policies and guidelines, gathered in one place to read or download.</p>
+          <button type="button" class="btn quiet" data-go="policies"><span data-t="explorePolicies">Explore Policies</span><svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+        </article>
+      </div>
+    </section>
+
     <section class="wrap how">
-      <h2>A conversation, not a complaint form</h2>
+      <h2 data-t="howTitle">A conversation, not a complaint form</h2>
       <ol class="arches">
-        <li><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"/></svg></span><h3>Start gently</h3><p>A few simple questions, one at a time. You can skip any of them.</p></li>
-        <li><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-care"/></svg></span><h3>Choose how to share</h3><p>Write in your own words, or leave the writing and speak to someone instead.</p></li>
-        <li><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-people"/></svg></span><h3>Choose who to contact</h3><p>Anton Al-Tawal or Thuraya Ibrahim. Whoever you feel more comfortable with.</p></li>
+        <li><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"/></svg></span><h3 data-t="how1Title">Start gently</h3><p data-t="how1Text">A few simple questions, one at a time. You can skip any of them.</p></li>
+        <li><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-care"/></svg></span><h3 data-t="how2Title">Choose how to share</h3><p data-t="how2Text">Write in your own words, or leave the writing and speak to someone instead.</p></li>
+        <li><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-people"/></svg></span><h3 data-t="how3Title">Choose who to contact</h3><p data-t="how3Text">Anton Al-Tawal or Thuraya Ibrahim. Whoever you feel more comfortable with.</p></li>
       </ol>
     </section>
 
@@ -84,72 +131,203 @@
       <div class="control">
         <div>
           <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>
-          <h2>You're in control the whole way</h2>
-          <p>Everyone is welcome here. Whatever you share, and however much, is enough.</p>
+          <h2 data-t="controlTitle">You're in control the whole way</h2>
+          <p data-t="controlText">Everyone is welcome here. Whatever you share, and however much, is enough.</p>
         </div>
         <ul>
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Skip any question you'd rather not answer</li>
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Write in any language</li>
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Go back and change anything before you send</li>
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Nothing is sent until you press Send in your own email</li>
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Leave at any time. This website doesn't keep what you write</li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span data-t="control1">Skip any question you'd rather not answer</span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span data-t="control2">Write in any language</span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span data-t="control3">Go back and change anything before you send</span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span data-t="raisePoint3">Nothing is sent until you press Send in your own email</span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span data-t="control5">Leave at any time. This website doesn't keep what you write</span></li>
         </ul>
       </div>
     </section>
 
     <section class="wrap ready">
       <div>
-        <h2>Whenever you're ready</h2>
-        <p>If you need support right away, let us know in the first question.</p>
+        <h2 data-t="readyTitle">Whenever you're ready</h2>
+        <p data-t="readyText">If you need support right away, let us know in the first question.</p>
       </div>
-      <button type="button" class="btn big" data-go="step-1">Share a Concern</button>
+      <button type="button" class="btn big" data-go="step-1" data-t="raise">Raise a Concern</button>
+    </section>
+  </section>
+
+  <!-- Understand Safeguarding -->
+  <section class="view" id="view-understand" hidden>
+    <div class="page-head">
+      <div class="wrap">
+        <button type="button" class="link back" data-go="home"><svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span data-t="backHome">Back to home</span></button>
+        <p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span data-t="understandTitle">Understand Safeguarding</span></p>
+        <h1 tabindex="-1" data-t="uTitle">What safeguarding means</h1>
+        <p class="lead" data-t="uLead">Safeguarding means keeping people safe from harm while they learn, work and take part in activities, events, trainings and online spaces, and making sure that anyone with a worry knows where to turn.</p>
+      </div>
+    </div>
+
+    <section class="wrap page-sec split">
+      <h2 data-t="uWhyTitle">Why it matters</h2>
+      <p class="lead" data-t="uWhyText">Everyone deserves to take part without fear. When safeguarding is understood and shared by everyone, worries are noticed earlier, people feel able to speak up, and problems can be addressed before they grow.</p>
+    </section>
+
+    <section class="wrap page-sec" aria-labelledby="u-values">
+      <h2 id="u-values" data-t="uValuesTitle">What it stands for</h2>
+      <p class="sec-lead" data-t="uValuesLead">Four values sit at the heart of safeguarding.</p>
+      <ul class="values">
+        <li class="value"><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg></span><h3 data-t="vSafety">Safety</h3><p data-t="vSafetyText">Feeling physically and emotionally safe, in person and online.</p></li>
+        <li class="value"><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"/></svg></span><h3 data-t="vRespect">Respect</h3><p data-t="vRespectText">Being treated with courtesy and consideration, and treating others the same way.</p></li>
+        <li class="value"><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-care"/></svg></span><h3 data-t="vDignity">Dignity</h3><p data-t="vDignityText">Being valued as a person, with your boundaries, privacy and choices respected.</p></li>
+        <li class="value"><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-people"/></svg></span><h3 data-t="vInclusion">Inclusion</h3><p data-t="vInclusionText">Being welcome whatever your background, identity, ability or beliefs, with no one left out or treated unfairly.</p></li>
+      </ul>
+    </section>
+
+    <section class="wrap page-sec" aria-labelledby="u-prevent">
+      <h2 id="u-prevent" data-t="uPreventTitle">What safeguarding helps prevent</h2>
+      <p class="sec-lead" data-t="uPreventLead">Safeguarding works to stop these from happening, and to respond with care if they do.</p>
+      <ul class="prevent">
+        <li><div><strong data-t="pHarm">Harm</strong><span data-t="pHarmText">Anything that hurts a person's physical or emotional well-being.</span></div></li>
+        <li><div><strong data-t="pAbuse">Abuse</strong><span data-t="pAbuseText">When someone is mistreated, whether physically, emotionally, sexually or through neglect.</span></div></li>
+        <li><div><strong data-t="pExploit">Exploitation</strong><span data-t="pExploitText">When someone takes unfair advantage of another person for their own benefit.</span></div></li>
+        <li><div><strong data-t="pHarass">Harassment</strong><span data-t="pHarassText">Unwanted behaviour that intimidates, offends or humiliates someone, including online.</span></div></li>
+        <li><div><strong data-t="pConduct">Inappropriate conduct</strong><span data-t="pConductText">Behaviour or communication that crosses personal or professional boundaries.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="wrap page-sec split">
+      <h2 data-t="uPartTitle">Everyone has a part to play</h2>
+      <p class="lead" data-t="uPartText">Safeguarding isn't only for specialists. Noticing when something doesn't feel right, and saying so, helps keep everyone safe. You don't need proof or certainty to raise a concern.</p>
+    </section>
+
+    <section class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 data-t="ctaTitle">If something is worrying you</h2>
+          <p data-t="ctaText">You can raise it gently, at your own pace, with the person you choose.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn big" data-go="step-1" data-t="raise">Raise a Concern</button>
+          <button type="button" class="btn quiet" data-go="policies" data-t="explorePolicies">Explore Policies</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Read Policies -->
+  <section class="view" id="view-policies" hidden>
+    <div class="page-head">
+      <div class="wrap">
+        <button type="button" class="link back" data-go="home"><svg class="icon arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg><span data-t="backHome">Back to home</span></button>
+        <p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span data-t="policiesTitle">Read Policies</span></p>
+        <h1 tabindex="-1" data-t="polTitle">Safeguarding policies and guidelines</h1>
+        <p class="lead" data-t="polLead">The official documents that guide safeguarding will be available here to read and download.</p>
+      </div>
+    </div>
+
+    <section class="wrap page-sec" aria-labelledby="docs-title">
+      <h2 id="docs-title" class="visually-hidden" data-t="polDocs">Documents</h2>
+
+      <div class="empty" id="docs-empty">
+        <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg></span>
+        <div>
+          <p class="empty-title" data-t="polEmpty">Official safeguarding policies and guidelines will be published here.</p>
+          <p class="soft" data-t="polEmptyMore">In the meantime, if something is worrying you, you can still raise a concern.</p>
+        </div>
+      </div>
+
+      <ul class="docs" id="docs" hidden></ul>
+
+      <div id="docs-preview">
+        <p class="preview-note" data-t="polPreview">This is how each document will appear once it is published.</p>
+        <ul class="docs ghost" aria-hidden="true" inert>
+          <li class="doc">
+            <div class="doc-top">
+              <span class="file"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><b>PDF</b></span>
+              <div class="doc-text"><span class="sk sk-title"></span><span class="sk"></span><span class="sk sk-short"></span></div>
+            </div>
+            <dl class="meta">
+              <div><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><dt data-t="polPublished">Published</dt><dd><span class="sk sk-val"></span></dd></div>
+              <div><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><dt data-t="polLanguage">Language</dt><dd><span class="sk sk-val"></span></dd></div>
+            </dl>
+            <div class="doc-actions">
+              <button type="button" class="btn sm" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span data-t="polView">View</span></button>
+              <button type="button" class="btn sm quiet" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span data-t="polDownload">Download PDF</span></button>
+            </div>
+          </li>
+          <li class="doc">
+            <div class="doc-top">
+              <span class="file"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><b>PDF</b></span>
+              <div class="doc-text"><span class="sk sk-title"></span><span class="sk"></span><span class="sk sk-short"></span></div>
+            </div>
+            <dl class="meta">
+              <div><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><dt data-t="polPublished">Published</dt><dd><span class="sk sk-val"></span></dd></div>
+              <div><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><dt data-t="polLanguage">Language</dt><dd><span class="sk sk-val"></span></dd></div>
+            </dl>
+            <div class="doc-actions">
+              <button type="button" class="btn sm" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span data-t="polView">View</span></button>
+              <button type="button" class="btn sm quiet" disabled><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span data-t="polDownload">Download PDF</span></button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 data-t="polCtaTitle">Have a question or a concern now?</h2>
+          <p data-t="ctaText">You can raise it gently, at your own pace, with the person you choose.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn big" data-go="step-1" data-t="raise">Raise a Concern</button>
+          <button type="button" class="btn quiet" data-go="understand" data-t="understandTitle">Understand Safeguarding</button>
+        </div>
+      </div>
     </section>
   </section>
 
   <!-- Guided questions -->
   <section class="view" id="view-report" hidden>
     <div class="wrap journey">
-      <nav class="rail" aria-label="Your progress">
+      <nav class="rail" aria-label="Your progress" data-t-attr="aria-label:progressNav">
         <div class="progress">
           <p><span id="progress-label">Step 1 of 8</span><strong id="progress-title">About you</strong></p>
           <div class="bar" role="progressbar" aria-labelledby="progress-label" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1"><span></span></div>
         </div>
         <ol id="stages"></ol>
-        <p class="rail-note">There's no rush. You can return to any step to change your answer.</p>
+        <p class="rail-note" data-t="railNote">There's no rush. You can return to any step to change your answer.</p>
       </nav>
 
       <form id="form" class="card" autocomplete="off" novalidate>
 
         <section class="step" data-step="1" data-title="About you">
           <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-care"/></svg></span>
-          <h1 tabindex="-1">Welcome. Let's start with a little about you.</h1>
-          <p class="hint">Share only what you're comfortable with. You can leave anything here blank.</p>
+          <h1 tabindex="-1" data-t="s1Title">Welcome. Let's start with a little about you.</h1>
+          <p class="hint" data-t="s1Hint">Share only what you're comfortable with. You can leave anything here blank.</p>
 
           <fieldset class="panel assist">
-            <legend>Do you need immediate assistance right now?</legend>
+            <legend data-t="s1Urgent">Do you need immediate assistance right now?</legend>
             <div class="choices pair">
-              <label><input type="radio" name="urgent" value="Yes"><span>Yes</span></label>
-              <label><input type="radio" name="urgent" value="No"><span>No</span></label>
+              <label><input type="radio" name="urgent" value="Yes"><span data-t="yes">Yes</span></label>
+              <label><input type="radio" name="urgent" value="No"><span data-t="no">No</span></label>
             </div>
             <div role="status">
               <div id="urgent-card" hidden>
-                <p>If you need immediate support, you can contact one of our Safeguarding investigators directly. Choose the person you feel most comfortable speaking with.</p>
+                <p data-t="s1UrgentText">If you need immediate support, you can contact one of our Safeguarding investigators directly. Choose the person you feel most comfortable speaking with.</p>
                 <div class="calls" data-calls></div>
-                <p class="soft" id="call-note">You don't have to call. You can also carry on with the questions below whenever you're ready.</p>
+                <p class="soft" id="call-note"></p>
               </div>
             </div>
           </fieldset>
 
           <div class="row">
-            <label class="field"><span>Full name</span><input type="text" name="name" dir="auto" placeholder="Enter your full name"></label>
-            <label class="field age"><span>Age</span><input type="text" name="age" inputmode="numeric" maxlength="3" placeholder="Enter your age"></label>
+            <label class="field"><span data-t="fullName">Full name</span><input type="text" name="name" dir="auto" placeholder="Enter your full name" data-t-attr="placeholder:fullNamePh"></label>
+            <label class="field age"><span data-t="age">Age</span><input type="text" name="age" inputmode="numeric" maxlength="3" placeholder="Enter your age" data-t-attr="placeholder:agePh"></label>
           </div>
           <fieldset>
-            <legend class="sub">Gender</legend>
+            <legend class="sub" data-t="gender">Gender</legend>
             <div class="choices chips">
-              <label><input type="radio" name="gender" value="Male"><span>Male</span></label>
-              <label><input type="radio" name="gender" value="Female"><span>Female</span></label>
-              <label><input type="radio" name="gender" value="Prefer not to say"><span>Prefer not to say</span></label>
+              <label><input type="radio" name="gender" value="Male"><span data-t="male">Male</span></label>
+              <label><input type="radio" name="gender" value="Female"><span data-t="female">Female</span></label>
+              <label><input type="radio" name="gender" value="Prefer not to say"><span data-t="preferNot">Prefer not to say</span></label>
             </div>
           </fieldset>
         </section>
@@ -157,50 +335,50 @@
         <section class="step" data-step="2" data-title="What brought you here" hidden>
           <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"/></svg></span>
           <fieldset>
-            <legend><h1 tabindex="-1">Would you like to tell us what brought you here today?</h1></legend>
-            <p class="hint">Choose the one that feels closest. It doesn't have to be exact.</p>
+            <legend><h1 tabindex="-1" data-t="s2Title">Would you like to tell us what brought you here today?</h1></legend>
+            <p class="hint" data-t="s2Hint">Choose the one that feels closest. It doesn't have to be exact.</p>
             <div class="choices">
-              <label><input type="radio" name="brought" value="Something happened to me."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-person"/></svg><span>Something happened to me.</span></label>
-              <label><input type="radio" name="brought" value="I witnessed something that concerned me."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span>I witnessed something that concerned me.</span></label>
-              <label><input type="radio" name="brought" value="I have a concern about someone else's safety or well-being."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>I have a concern about someone else's safety or well-being.</span></label>
-              <label><input type="radio" name="brought" value="I would like to discuss something that made me uncomfortable."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"/></svg><span>I would like to discuss something that made me uncomfortable.</span></label>
-              <label><input type="radio" name="brought" value="I'm not sure how to describe my concern."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-unsure"/></svg><span>I'm not sure how to describe my concern.</span></label>
+              <label><input type="radio" name="brought" value="Something happened to me."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-person"/></svg><span data-t="b1">Something happened to me.</span></label>
+              <label><input type="radio" name="brought" value="I witnessed something that concerned me."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-eye"/></svg><span data-t="b2">I witnessed something that concerned me.</span></label>
+              <label><input type="radio" name="brought" value="I have a concern about someone else's safety or well-being."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span data-t="b3">I have a concern about someone else's safety or well-being.</span></label>
+              <label><input type="radio" name="brought" value="I would like to discuss something that made me uncomfortable."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-talk"/></svg><span data-t="b4">I would like to discuss something that made me uncomfortable.</span></label>
+              <label><input type="radio" name="brought" value="I'm not sure how to describe my concern."><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-unsure"/></svg><span data-t="b5">I'm not sure how to describe my concern.</span></label>
             </div>
           </fieldset>
         </section>
 
         <section class="step" data-step="3" data-title="The situation" hidden>
           <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-people"/></svg></span>
-          <h1 tabindex="-1">Could you tell us a little more about the situation?</h1>
-          <p class="hint">A quick choice is enough for each one, and you can leave any of them out.</p>
+          <h1 tabindex="-1" data-t="s3Title">Could you tell us a little more about the situation?</h1>
+          <p class="hint" data-t="s3Hint">A quick choice is enough for each one, and you can leave any of them out.</p>
           <fieldset class="panel">
-            <legend>Is this related to any of these?</legend>
+            <legend data-t="s3Related">Is this related to any of these?</legend>
             <div class="choices chips">
-              <label><input type="radio" name="related" value="Event"><span>An event</span></label>
-              <label><input type="radio" name="related" value="Training"><span>A training</span></label>
-              <label><input type="radio" name="related" value="Activity"><span>An activity</span></label>
-              <label><input type="radio" name="related" value="Workplace"><span>A workplace</span></label>
-              <label><input type="radio" name="related" value="Another interaction"><span>Another interaction</span></label>
-              <label><input type="radio" name="related" value=""><span>I'd rather not say</span></label>
+              <label><input type="radio" name="related" value="Event"><span data-t="anEvent">An event</span></label>
+              <label><input type="radio" name="related" value="Training"><span data-t="aTraining">A training</span></label>
+              <label><input type="radio" name="related" value="Activity"><span data-t="anActivity">An activity</span></label>
+              <label><input type="radio" name="related" value="Workplace"><span data-t="aWorkplace">A workplace</span></label>
+              <label><input type="radio" name="related" value="Another interaction"><span data-t="anotherInteraction">Another interaction</span></label>
+              <label><input type="radio" name="related" value=""><span data-t="ratherNot">I'd rather not say</span></label>
             </div>
           </fieldset>
           <fieldset class="panel">
-            <legend>Did this happen in person or online?</legend>
+            <legend data-t="s3Mode">Did this happen in person or online?</legend>
             <div class="choices chips">
-              <label><input type="radio" name="mode" value="In person"><span>In person</span></label>
-              <label><input type="radio" name="mode" value="Online"><span>Online</span></label>
-              <label><input type="radio" name="mode" value="Both in person and online"><span>Both in person and online</span></label>
-              <label><input type="radio" name="mode" value=""><span>I'd rather not say</span></label>
+              <label><input type="radio" name="mode" value="In person"><span data-t="inPerson">In person</span></label>
+              <label><input type="radio" name="mode" value="Online"><span data-t="online">Online</span></label>
+              <label><input type="radio" name="mode" value="Both in person and online"><span data-t="both">Both in person and online</span></label>
+              <label><input type="radio" name="mode" value=""><span data-t="ratherNot">I'd rather not say</span></label>
             </div>
           </fieldset>
           <fieldset class="panel">
-            <legend>Is this related to someone you know, or someone else?</legend>
+            <legend data-t="s3Relation">Is this related to someone you know, or someone else?</legend>
             <div class="choices chips">
-              <label><input type="radio" name="relation" value="Someone I know"><span>Someone I know</span></label>
-              <label><input type="radio" name="relation" value="Someone I work with"><span>Someone I work with</span></label>
-              <label><input type="radio" name="relation" value="Another person"><span>Another person</span></label>
-              <label><input type="radio" name="relation" value="I'm not sure"><span>I'm not sure</span></label>
-              <label><input type="radio" name="relation" value=""><span>I'd rather not say</span></label>
+              <label><input type="radio" name="relation" value="Someone I know"><span data-t="someoneKnow">Someone I know</span></label>
+              <label><input type="radio" name="relation" value="Someone I work with"><span data-t="someoneWork">Someone I work with</span></label>
+              <label><input type="radio" name="relation" value="Another person"><span data-t="anotherPerson">Another person</span></label>
+              <label><input type="radio" name="relation" value="I'm not sure"><span data-t="notSure">I'm not sure</span></label>
+              <label><input type="radio" name="relation" value=""><span data-t="ratherNot">I'd rather not say</span></label>
             </div>
           </fieldset>
         </section>
@@ -208,20 +386,20 @@
         <section class="step" data-step="4" data-title="Type of concern" hidden>
           <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-care"/></svg></span>
           <fieldset>
-            <legend><h1 tabindex="-1">Which of the following best describes what you would like to discuss?</h1></legend>
-            <p class="hint">Choose as many as you like. If nothing fits, that's completely fine.</p>
+            <legend><h1 tabindex="-1" data-t="s4Title">Which of the following best describes what you would like to discuss?</h1></legend>
+            <p class="hint" data-t="s4Hint">Choose as many as you like. If nothing fits, that's completely fine.</p>
             <div class="choices two">
-              <label><input type="checkbox" name="types" value="Behaviour that made me uncomfortable"><span>Behaviour that made me uncomfortable</span></label>
-              <label><input type="checkbox" name="types" value="Bullying or harassment"><span>Bullying or harassment</span></label>
-              <label><input type="checkbox" name="types" value="Discrimination"><span>Discrimination</span></label>
-              <label><input type="checkbox" name="types" value="Inappropriate communication or conduct"><span>Inappropriate communication or conduct</span></label>
-              <label><input type="checkbox" name="types" value="Abuse or exploitation"><span>Abuse or exploitation</span></label>
-              <label><input type="checkbox" name="types" value="Misuse of power or authority"><span>Misuse of power or authority</span></label>
-              <label><input type="checkbox" name="types" value="A concern about someone's safety or well-being"><span>A concern about someone's safety or well-being</span></label>
-              <label><input type="checkbox" name="types" value="I'm not sure"><span>I'm not sure</span></label>
-              <label><input type="checkbox" name="types" value="Something else" id="other" aria-controls="other-box"><span>Something else</span></label>
+              <label><input type="checkbox" name="types" value="Behaviour that made me uncomfortable"><span data-t="t1">Behaviour that made me uncomfortable</span></label>
+              <label><input type="checkbox" name="types" value="Bullying or harassment"><span data-t="t2">Bullying or harassment</span></label>
+              <label><input type="checkbox" name="types" value="Discrimination"><span data-t="t3">Discrimination</span></label>
+              <label><input type="checkbox" name="types" value="Inappropriate communication or conduct"><span data-t="t4">Inappropriate communication or conduct</span></label>
+              <label><input type="checkbox" name="types" value="Abuse or exploitation"><span data-t="t5">Abuse or exploitation</span></label>
+              <label><input type="checkbox" name="types" value="Misuse of power or authority"><span data-t="t6">Misuse of power or authority</span></label>
+              <label><input type="checkbox" name="types" value="A concern about someone's safety or well-being"><span data-t="t7">A concern about someone's safety or well-being</span></label>
+              <label><input type="checkbox" name="types" value="I'm not sure"><span data-t="notSure">I'm not sure</span></label>
+              <label><input type="checkbox" name="types" value="Something else" id="other" aria-controls="other-box"><span data-t="somethingElse">Something else</span></label>
               <div id="other-box" hidden>
-                <label class="field"><span>Would you like to add a few words?</span><small>A short note is plenty. You can also leave this blank.</small><textarea name="otherText" rows="3" dir="auto"></textarea></label>
+                <label class="field"><span data-t="otherLabel">Would you like to add a few words?</span><small data-t="otherHint">A short note is plenty. You can also leave this blank.</small><textarea name="otherText" rows="3" dir="auto"></textarea></label>
               </div>
             </div>
           </fieldset>
@@ -229,53 +407,53 @@
 
         <section class="step" data-step="5" data-title="When and where" hidden>
           <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-place"/></svg></span>
-          <h1 tabindex="-1">Would you be comfortable sharing when and where this happened?</h1>
-          <p class="hint">A rough idea is enough. Leave anything blank if you don't remember or would rather not say.</p>
+          <h1 tabindex="-1" data-t="s5Title">Would you be comfortable sharing when and where this happened?</h1>
+          <p class="hint" data-t="s5Hint">A rough idea is enough. Leave anything blank if you don't remember or would rather not say.</p>
           <div class="row even">
-            <label class="field"><span>Approximate date</span><small>For example: last Tuesday, or in March</small><input type="text" name="when" dir="auto"></label>
-            <label class="field"><span>Location</span><small>For example: a training room, or online</small><input type="text" name="where" dir="auto"></label>
+            <label class="field"><span data-t="date">Approximate date</span><small data-t="dateHint">For example: last Tuesday, or in March</small><input type="text" name="when" dir="auto"></label>
+            <label class="field"><span data-t="location">Location</span><small data-t="locationHint">For example: a training room, or online</small><input type="text" name="where" dir="auto"></label>
           </div>
           <fieldset class="panel">
-            <legend>Was it during any of these?</legend>
-            <p class="soft" id="carried" hidden>We've carried this over from your earlier answer. Change it if you'd like.</p>
+            <legend data-t="s5During">Was it during any of these?</legend>
+            <p class="soft" id="carried" hidden data-t="carried">We've carried this over from your earlier answer. Change it if you'd like.</p>
             <div class="choices chips">
-              <label><input type="checkbox" name="settings" value="Event"><span>An event</span></label>
-              <label><input type="checkbox" name="settings" value="Training"><span>A training</span></label>
-              <label><input type="checkbox" name="settings" value="Activity"><span>An activity</span></label>
-              <label><input type="checkbox" name="settings" value="Online interaction"><span>An online interaction</span></label>
+              <label><input type="checkbox" name="settings" value="Event"><span data-t="anEvent">An event</span></label>
+              <label><input type="checkbox" name="settings" value="Training"><span data-t="aTraining">A training</span></label>
+              <label><input type="checkbox" name="settings" value="Activity"><span data-t="anActivity">An activity</span></label>
+              <label><input type="checkbox" name="settings" value="Online interaction"><span data-t="onlineInteraction">An online interaction</span></label>
             </div>
           </fieldset>
         </section>
 
         <section class="step" data-step="6" data-title="People involved" hidden>
           <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-person"/></svg></span>
-          <h1 tabindex="-1">Would you like to share any information about the people involved?</h1>
-          <p class="hint">All of this is optional. A description is fine if you don't know a name.</p>
-          <label class="field"><span>Name</span><input type="text" name="person" dir="auto"></label>
-          <label class="field"><span>Role or relationship to the situation</span><input type="text" name="role" dir="auto"></label>
-          <label class="field"><span>Anyone who may have seen or heard it</span><input type="text" name="witnesses" dir="auto"></label>
+          <h1 tabindex="-1" data-t="s6Title">Would you like to share any information about the people involved?</h1>
+          <p class="hint" data-t="s6Hint">All of this is optional. A description is fine if you don't know a name.</p>
+          <label class="field"><span data-t="personName">Name</span><input type="text" name="person" dir="auto"></label>
+          <label class="field"><span data-t="personRole">Role or relationship to the situation</span><input type="text" name="role" dir="auto"></label>
+          <label class="field"><span data-t="witnesses">Anyone who may have seen or heard it</span><input type="text" name="witnesses" dir="auto"></label>
         </section>
 
         <section class="step" data-step="7" data-title="How you'd like to share" hidden>
           <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg></span>
           <fieldset>
-            <legend><h1 tabindex="-1">How would you prefer to share your concern?</h1></legend>
-            <p class="hint">Writing is optional. Both choices are equally welcome, and you can change your mind.</p>
+            <legend><h1 tabindex="-1" data-t="s7Title">How would you prefer to share your concern?</h1></legend>
+            <p class="hint" data-t="s7Hint">Writing is optional. Both choices are equally welcome, and you can change your mind.</p>
             <div class="ways">
-              <label><input type="radio" name="share" value="write" aria-describedby="way1"><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg></span><span class="way">Write My Concern Here</span><span id="way1">You can share your experience in the space provided. Your answers will be included in the email sent to the investigator you select.</span></label>
-              <label><input type="radio" name="share" value="talk" aria-describedby="way2"><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span><span class="way">Speak Directly with an Investigator</span><span id="way2">If you would feel more comfortable talking to someone directly, you can choose Anton or Thuraya and contact them without writing your experience here.</span></label>
+              <label><input type="radio" name="share" value="write" aria-describedby="way1"><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg></span><span class="way" data-t="way1Title">Write My Concern Here</span><span id="way1" data-t="way1Text">You can share your experience in the space provided. Your answers will be included in the email sent to the investigator you select.</span></label>
+              <label><input type="radio" name="share" value="talk" aria-describedby="way2"><span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span><span class="way" data-t="way2Title">Speak Directly with an Investigator</span><span id="way2" data-t="way2Text">If you would feel more comfortable talking to someone directly, you can choose Anton or Thuraya and contact them without writing your experience here.</span></label>
             </div>
           </fieldset>
           <div aria-live="polite">
             <div class="panel" id="write-box" hidden>
-              <h2 id="q7">Would you like to share more about your experience in your own words?</h2>
-              <p class="soft" id="h7">You can share as much or as little as you feel comfortable with. There is no pressure to include details you are not ready to share.</p>
+              <h2 id="q7" data-t="q7">Would you like to share more about your experience in your own words?</h2>
+              <p class="soft" id="h7" data-t="h7">You can share as much or as little as you feel comfortable with. There is no pressure to include details you are not ready to share.</p>
               <textarea id="experience" name="description" rows="10" dir="auto" aria-labelledby="q7" aria-describedby="h7"></textarea>
             </div>
             <div class="panel" id="talk-box" hidden>
-              <h2>That's completely okay</h2>
-              <p>You don't need to write anything here. Continue to choose who you'd like to speak with.</p>
-              <p class="soft" id="kept-text" hidden>What you wrote earlier won't be included. It stays on this page in case you change your mind.</p>
+              <h2 data-t="talkTitle">That's completely okay</h2>
+              <p data-t="talkText">You don't need to write anything here. Continue to choose who you'd like to speak with.</p>
+              <p class="soft" id="kept-text" hidden data-t="keptText">What you wrote earlier won't be included. It stays on this page in case you change your mind.</p>
             </div>
           </div>
         </section>
@@ -283,26 +461,26 @@
         <section class="step" data-step="8" data-title="Who to contact" hidden>
           <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-people"/></svg></span>
           <fieldset>
-            <legend><h1 tabindex="-1">Who would you feel more comfortable contacting about your concern?</h1></legend>
-            <p class="hint">Your concern will be directed to the investigator you select, and only to them.</p>
+            <legend><h1 tabindex="-1" data-t="s8Title">Who would you feel more comfortable contacting about your concern?</h1></legend>
+            <p class="hint" data-t="s8Hint">Your concern will be directed to the investigator you select, and only to them.</p>
             <div class="people">
-              <label><input type="radio" name="investigator" value="anton"><span class="avatar" aria-hidden="true">A</span><span class="person">Anton Al-Tawal</span></label>
-              <label><input type="radio" name="investigator" value="thuraya"><span class="avatar alt" aria-hidden="true">T</span><span class="person">Thuraya Ibrahim</span></label>
+              <label><input type="radio" name="investigator" value="anton"><span class="avatar" aria-hidden="true" data-t="antonInitial">A</span><span class="person" data-t="anton">Anton Al-Tawal</span></label>
+              <label><input type="radio" name="investigator" value="thuraya"><span class="avatar alt" aria-hidden="true" data-t="thurayaInitial">T</span><span class="person" data-t="thuraya">Thuraya Ibrahim</span></label>
             </div>
           </fieldset>
 
           <details class="extra">
-            <summary>Add contact details for a follow-up (optional)</summary>
+            <summary data-t="contactDetails">Add contact details for a follow-up (optional)</summary>
             <div class="row even">
-              <label class="field"><span>Email address</span><input type="email" name="email" inputmode="email" dir="ltr"></label>
-              <label class="field"><span>Phone number</span><input type="tel" name="phone" inputmode="tel" dir="ltr"></label>
+              <label class="field"><span data-t="email">Email address</span><input type="email" name="email" inputmode="email" dir="ltr"></label>
+              <label class="field"><span data-t="phone">Phone number</span><input type="tel" name="phone" inputmode="tel" dir="ltr"></label>
             </div>
-            <div class="choices"><label><input type="checkbox" name="private" value="yes"><span>I'd prefer that my identity is not shared with others</span></label></div>
-            <p class="soft">Your email is sent from your own account, so the person you contact will see the address it comes from.</p>
+            <div class="choices"><label><input type="checkbox" name="private" value="yes"><span data-t="private">I'd prefer that my identity is not shared with others</span></label></div>
+            <p class="soft" data-t="ownAccount">Your email is sent from your own account, so the person you contact will see the address it comes from.</p>
           </details>
           <details class="extra" id="review">
-            <summary>Read your email first</summary>
-            <pre id="preview" dir="auto" tabindex="0" aria-label="Your email"></pre>
+            <summary data-t="readFirst">Read your email first</summary>
+            <pre id="preview" dir="auto" tabindex="0" aria-label="Your email" data-t-attr="aria-label:yourEmail"></pre>
           </details>
 
           <div id="send" aria-live="polite" hidden>
@@ -313,10 +491,10 @@
         </section>
 
         <div class="nav">
-          <button type="button" class="btn quiet" id="back">Back</button>
-          <button type="submit" class="btn" id="next">Continue</button>
+          <button type="button" class="btn quiet" id="back" data-t="back">Back</button>
+          <button type="submit" class="btn" id="next" data-t="continue">Continue</button>
         </div>
-        <p class="kept">Your answers stay on this page. Closing or refreshing it clears them.</p>
+        <p class="kept" data-t="kept">Your answers stay on this page. Closing or refreshing it clears them.</p>
       </form>
     </div>
   </section>
@@ -325,23 +503,23 @@
   <section class="view" id="view-opened" hidden>
     <div class="wrap narrow"><div class="card">
       <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></span>
-      <h1 tabindex="-1">One last step: press Send in your email</h1>
+      <h1 tabindex="-1" data-t="openedTitle">One last step: press Send in your email</h1>
       <p class="lead" id="opened-text"></p>
       <div class="panel" id="urgent-reminder" hidden>
-        <p>You mentioned needing support right now. An email may not be read straight away, so you're welcome to call instead.</p>
+        <p data-t="urgentReminder">You mentioned needing support right now. An email may not be read straight away, so you're welcome to call instead.</p>
         <div class="calls" data-calls></div>
       </div>
-      <button type="button" class="btn" data-go="thanks">I've sent my email</button>
+      <button type="button" class="btn" data-go="thanks" data-t="sent">I've sent my email</button>
       <div class="help">
-        <h2>If your email didn't open</h2>
-        <p>You can still send your report from any email account, such as Gmail or Outlook in your browser. Copy these two things into a new message:</p>
+        <h2 data-t="helpTitle">If your email didn't open</h2>
+        <p data-t="helpText">You can still send your report from any email account, such as Gmail or Outlook in your browser. Copy these two things into a new message:</p>
         <div class="copies">
-          <button type="button" class="btn quiet" id="copy-address">Copy email address</button>
-          <button type="button" class="btn quiet" id="copy-report">Copy my report</button>
+          <button type="button" class="btn quiet" id="copy-address" data-t="copyAddress">Copy email address</button>
+          <button type="button" class="btn quiet" id="copy-report" data-t="copyReport">Copy my report</button>
         </div>
         <p id="copy-status" role="status"></p>
-        <textarea id="manual" rows="8" readonly hidden aria-label="Text to copy"></textarea>
-        <button type="button" class="link" data-go="step-8">Go back to my report</button>
+        <textarea id="manual" rows="8" readonly hidden aria-label="Text to copy" data-t-attr="aria-label:textToCopy"></textarea>
+        <button type="button" class="link" data-go="step-8" data-t="backToReport">Go back to my report</button>
       </div>
     </div></div>
   </section>
@@ -350,31 +528,31 @@
   <section class="view" id="view-thanks" hidden>
     <div class="wrap narrow"><div class="card">
       <span class="bubble"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-care"/></svg></span>
-      <h1 tabindex="-1">Thank You for Sharing.</h1>
-      <p class="lead">We appreciate you taking the time to share your concern. Once your email is sent, it goes directly to the investigator you selected.</p>
-      <p>A copy stays in your email's Sent folder. If other people use your device or email account, you may want to delete it.</p>
-      <p>Speaking up can bring up a lot of feelings. If it would help, consider talking with someone you trust.</p>
-      <button type="button" class="btn quiet" id="finish">Clear my answers and finish</button>
+      <h1 tabindex="-1" data-t="thanksTitle">Thank You for Sharing.</h1>
+      <p class="lead" data-t="thanksLead">We appreciate you taking the time to share your concern. Once your email is sent, it goes directly to the investigator you selected.</p>
+      <p data-t="thanksCopy">A copy stays in your email's Sent folder. If other people use your device or email account, you may want to delete it.</p>
+      <p data-t="thanksFeel">Speaking up can bring up a lot of feelings. If it would help, consider talking with someone you trust.</p>
+      <button type="button" class="btn quiet" id="finish" data-t="finish">Clear my answers and finish</button>
     </div></div>
   </section>
 </main>
 
 <footer class="foot">
-  <p>In immediate danger? Contact local emergency services or someone you trust.</p>
-  <button type="button" class="link" id="open-privacy">Privacy notice</button>
+  <p data-t="danger">In immediate danger? Contact local emergency services or someone you trust.</p>
+  <button type="button" class="link" id="open-privacy" data-t="privacy">Privacy notice</button>
 </footer>
 
 <dialog id="privacy" aria-labelledby="privacy-title">
-  <h2 id="privacy-title" tabindex="-1">Privacy notice</h2>
-  <h3>Who receives your report</h3>
-  <p>Only the investigator you choose, Anton Al-Tawal or Thuraya Ibrahim. It is sent from your own email account, so they will see your email address.</p>
-  <h3>What this website keeps</h3>
-  <p>Nothing you write. Your answers stay in this page on your device and are cleared when you close or refresh it. The site uses no cookies or tracking. The company that hosts the page may keep basic visit records, such as IP addresses.</p>
-  <h3>After you send it</h3>
-  <p>Your email provider and the investigator's email provider will each hold a copy, as with any email. The investigator may need to involve others to keep someone safe. You can ask them how your information will be used.</p>
-  <h3>What we can't promise</h3>
-  <p>We can't guarantee complete confidentiality or anonymity. "Leave this site" clears your answers and opens another page, but it does not remove this site from your browser history.</p>
-  <button type="button" class="btn" id="close-privacy">Close</button>
+  <h2 id="privacy-title" tabindex="-1" data-t="privacy">Privacy notice</h2>
+  <h3 data-t="pv1">Who receives your report</h3>
+  <p data-t="pv1Text">Only the investigator you choose, Anton Al-Tawal or Thuraya Ibrahim. It is sent from your own email account, so they will see your email address.</p>
+  <h3 data-t="pv2">What this website keeps</h3>
+  <p data-t="pv2Text">Nothing you write. Your answers stay in this page on your device and are cleared when you close or refresh it. The site uses no cookies or tracking. The company that hosts the page may keep basic visit records, such as IP addresses.</p>
+  <h3 data-t="pv3">After you send it</h3>
+  <p data-t="pv3Text">Your email provider and the investigator's email provider will each hold a copy, as with any email. The investigator may need to involve others to keep someone safe. You can ask them how your information will be used.</p>
+  <h3 data-t="pv4">What we can't promise</h3>
+  <p data-t="pv4Text">We can't guarantee complete confidentiality or anonymity. "Leave this site" clears your answers and opens another page, but it does not remove this site from your browser history.</p>
+  <button type="button" class="btn" id="close-privacy" data-t="close">Close</button>
 </dialog>
 </body>
 </html>
