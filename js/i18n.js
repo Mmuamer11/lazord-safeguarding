@@ -12,7 +12,7 @@
     brand: 'الحماية والدعم',
     leave: 'مغادرة الموقع',
 
-    heroTitle: 'سلامتك تهمّنا. نحن هنا لنستمع إليك.',
+    heroTitle: 'سلامتك تهمّنا. <em>نحن هنا لنستمع إليك.</em>',
     heroLead: 'إذا مررت بشيء جعلك تشعر بعدم الارتياح أو بعدم الأمان أو بالقلق، يمكنك مشاركته معنا هنا، بهدوء وبالوتيرة التي تناسبك.',
     raise: 'الإبلاغ عن مخاوف',
     heroReassure: 'ليس مطلوبًا منك معرفة كل الإجابات. يكفي أن تشارك ما يريحك مشاركته فقط.',
@@ -311,17 +311,28 @@
     apply();
     // Keep the choice in the address so a reload keeps it. No cookies, no storage.
     const url = new URL(location.href);
-    if (lang === 'ar') url.searchParams.set('lang', 'ar'); else url.searchParams.delete('lang');
+    // English is named in the address only when the browser would otherwise choose Arabic.
+    if (lang === 'ar' || browserAr) url.searchParams.set('lang', lang); else url.searchParams.delete('lang');
     history.replaceState(history.state, '', url.pathname + url.search + url.hash);
     listeners.forEach((fn) => fn(lang));
   }
 
   const asked = new URLSearchParams(location.search).get('lang');
   const browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-  lang = asked === 'ar' || asked === 'en' ? asked : /^ar\b/i.test(browser) ? 'ar' : 'en';
+  const browserAr = /^ar\b/i.test(browser);
+  lang = asked === 'ar' || asked === 'en' ? asked : browserAr ? 'ar' : 'en';
   apply();
 
-  document.getElementById('lang').addEventListener('click', () => set(lang === 'ar' ? 'en' : 'ar'));
+  // A slow cross-fade between languages where the browser supports it (and motion is welcome).
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.getElementById('lang').addEventListener('click', () => {
+    const next = lang === 'ar' ? 'en' : 'ar';
+    if (document.startViewTransition && !calm.matches) {
+      document.documentElement.classList.add('lang-fade');
+      const vt = document.startViewTransition(() => set(next));
+      vt.finished.finally(() => document.documentElement.classList.remove('lang-fade'));
+    } else set(next);
+  });
 
   window.I18n = { t, lang: () => lang, set, onChange: (fn) => listeners.push(fn) };
 })();

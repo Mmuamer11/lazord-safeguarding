@@ -191,7 +191,7 @@
     }
     if (view === 'opened') $('#copy-status').textContent = '';
     current = name;
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
     if (focus) {
       const h = [...document.querySelectorAll('.view:not([hidden]) h1')].find((x) => !x.closest('[hidden]'));
       if (h) h.focus({ preventScroll: true });
@@ -206,7 +206,9 @@
   }
   const first = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   history.replaceState({ screen: first }, '', address(first));
-  window.addEventListener('popstate', (e) => show((e.state && e.state.screen) || 'home', true));
+  // A typed or linked #understand / #policies address has no saved state, so read the hash.
+  const fromHash = () => (PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home');
+  window.addEventListener('popstate', (e) => show((e.state && e.state.screen) || fromHash(), true));
 
   document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
   const stepNumber = () => Number(current.split('-')[1]);

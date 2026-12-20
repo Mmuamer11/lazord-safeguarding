@@ -16,6 +16,7 @@ The home page offers three pathways:
 - `js/report.js`: investigator names, emails and phone numbers, and the email layout (in both languages)
 - `js/policies.js`: the list of published policy documents
 - `js/app.js`: screens, steps, email button, copy fallback, clearing answers, policy cards
+- `js/motion.js`: gentle entrance and hover motion (optional; switched off when the visitor prefers reduced motion)
 
 ## Languages
 
